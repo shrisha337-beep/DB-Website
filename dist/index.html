@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Diametric Builds | Architecture, Interiors &amp; Turnkey Construction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/index-DPWoweB5.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Ci4-8RQu.css">
+</head>
+
+<body class="db-hero-awaiting">
+  <header id="topbar" class="db-topbar">
+    <a href="#top" class="db-brand">
+      <img src="/images/diametric-logo.png" alt="" class="db-logo-mark" />
+      <span>DIAMETRIC BUILDS</span>
+    </a>
+    <div class="db-nav-wrap">
+      <nav class="db-nav" aria-label="Primary Navigation">
+        <a href="#projects">PROJECTS</a>
+        <a href="#studio">ABOUT</a>
+        <a href="#interiors">INTERIORS</a>
+        <a href="#packages">PACKAGES</a>
+        <a href="#inquiry">CONTACT</a>
+      </nav>
+      <button id="menu-toggle" type="button" class="db-menu-toggle" aria-label="Open Studio Navigation"
+        aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="nav-drawer" class="db-drawer" role="dialog" aria-modal="true" aria-label="Studio Navigation" hidden>
+    <button id="drawer-close" type="button" class="db-drawer-close">CLOSE</button>
+    <nav class="db-drawer-links">
+      <a href="#top">Showcase</a>
+      <a href="#projects">Selected Projects</a>
+      <a href="#studio">About Studio</a>
+      <a href="#interiors">Interiors &amp; Process</a>
+      <a href="#gallery">Studio Gallery</a>
+      <a href="#packages">Turnkey Packages</a>
+      <a href="#inquiry">Contact Us</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- HERO: Stacked Auto-Crossfading High-Resolution Renders -->
+    <section id="hero-stage" class="db-hero-stage" aria-label="Diametric Builds Hero Showcase">
+      <div id="hero-bg-container" class="db-hero-bg-container" aria-hidden="true">
+        <img src="/images/hero-pavilion.png" alt="Diametric Builds Aquaflow Villa coastal pavilion"
+          class="db-hero-slide is-active" data-slide="0" loading="eager" fetchpriority="high" />
+        <img src="/images/hero-twilight-residence.jpg" alt="Twilight Curved Luxury Residence arrival canopy"
+          class="db-hero-slide" data-slide="1" loading="eager" />
+        <img src="/images/hero-living-room.jpg" alt="Luxurious Double-Height Living Room with timber ceiling"
+          class="db-hero-slide" data-slide="2" loading="eager" />
+        <img src="/images/hero-twin-towers.jpg" alt="Golden-Hour Twin Towers amidst lush hills" class="db-hero-slide"
+          data-slide="3" loading="eager" />
+      </div>
+
+      <div class="db-hero-scrim" aria-hidden="true"></div>
+      <div class="db-hero-bottom-fade" aria-hidden="true"></div>
+
+      <div id="hero-copy" class="db-hero-copy">
+        <h1 class="db-display-title">
+          <span class="db-line"><span class="db-reveal-item"><span class="db-hero-we">WE</span> <span
+                class="db-hero-design">DESIGN</span></span></span>
+          <span class="db-line"><span class="db-reveal-item db-hero-line-2">YOUR STORY</span></span>
+        </h1>
+        <div id="hero-hairline" class="db-hairline"></div>
+        <p id="hero-tag" class="db-discipline-tag">ARCHITECTURE / INTERIORS / TURNKEY BUILD</p>
+      </div>
+
+      <!-- Subtle Minimal Numbered Tick Background Switcher (Populated from HERO_BACKGROUNDS array) -->
+      <div id="media-switcher" class="db-tick-switcher" role="group" aria-label="Select Hero Background"></div>
+
+      <a href="#projects" id="scroll-cue" class="db-scroll-cue" aria-label="Scroll to explore">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="db-arrow" aria-hidden="true">&darr;</span>
+      </a>
+    </section>
+
+    <!-- SECTION 1 (Full-Screen Immersive Projects Exhibition) — Selected Projects -->
+    <section id="projects" class="db-exhibition-fullscreen db-surface-alabaster">
+      <div class="db-exfull-topbar">
+        <div class="db-section-kicker"><span class="db-kicker-wine">01</span> / SELECTED PROJECTS</div>
+        <div id="showcase-curr-num" class="db-exfull-counter">01 / 11</div>
+      </div>
+
+      <div id="showcase-viewport" class="db-exfull-stage" role="button" tabindex="0" aria-label="Explore active project photographs">
+        <div id="showcase-track" class="db-exfull-track"></div>
+      </div>
+
+      <div class="db-exfull-bottombar">
+        <div class="db-exfull-info">
+          <div id="exfull-meta" class="db-exfull-meta">Greater Noida, Uttar Pradesh &middot; Row Housing</div>
+          <h2 id="exfull-title" class="db-exfull-title">Royal Homes</h2>
+        </div>
+
+        <div id="exfull-ticks" class="db-exfull-ticks" aria-label="Project Index"></div>
+
+        <div class="db-showcase-controls">
+          <button type="button" id="showcase-prev" class="db-exfull-arrow" aria-label="Previous project">&larr;</button>
+          <button type="button" id="showcase-next" class="db-exfull-arrow" aria-label="Next project">&rarr;</button>
+        </div>
+      </div>
+
+      <!-- Inline Project Gallery Drawer -->
+      <div
+        id="showcase-inline-panel"
+        class="db-inline-panel"
+        role="region"
+        aria-labelledby="inline-proj-title"
+        hidden
+      >
+        <div class="db-inline-bar">
+          <div id="inline-proj-count" class="db-inline-count">01 / 11</div>
+          <button type="button" id="inline-close-btn" class="db-inline-close">
+            COLLAPSE GALLERY &times;
+          </button>
+        </div>
+        <div id="inline-scroll-body" class="db-inline-body">
+          <header class="db-inline-header">
+            <div id="inline-proj-meta" class="db-inline-meta"></div>
+            <h3 id="inline-proj-title" class="db-inline-title"></h3>
+            <p id="inline-proj-desc" class="db-inline-desc"></p>
+          </header>
+          <div id="inline-gallery" class="db-inline-gallery"></div>
+          <div class="db-inline-nav">
+            <button type="button" id="inline-prev-btn" class="db-inline-nav-btn">&larr; PREVIOUS PROJECT</button>
+            <button type="button" id="inline-next-btn" class="db-inline-nav-btn">NEXT PROJECT &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 (Editorial Magazine Layout · Warm Limestone #EAE3D9 + Ivory #F5F0EB) — About / Studio -->
+    <section id="studio" class="db-editorial-section db-surface-limestone-studio">
+      <div class="db-phil-wrap">
+        <header class="db-phil-header">
+          <div class="db-section-kicker db-sec-reveal"><span class="db-kicker-wine">02</span> / STUDIO &amp; PHILOSOPHY</div>
+          <h2 id="studio-heading" class="db-studio-heading db-phil-title" aria-label="Beyond Plans and Elevations">
+            <span class="db-studio-line"><span class="db-studio-word-1">BEYOND PLANS</span></span>
+            <span class="db-studio-line"><span class="db-studio-word-2">&amp; ELEVATIONS</span></span>
+          </h2>
+          <div id="studio-hairline" class="db-studio-hairline"></div>
+          <p class="db-phil-intro db-sec-reveal">
+            Diametric Builds breaks traditional architecture and reinvents design from concept to 1:1 on-site
+            execution &mdash; bringing licensing, architecture, interiors, and construction under one roof.
+            Designing in Rhino and Grasshopper with modern construction techniques, the studio creates buildings
+            that are coherent, undiluted, and enduring.
+          </p>
+        </header>
+
+        <figure class="db-phil-hero-media db-sec-reveal">
+          <img
+            src="/images/projects/about-1.png"
+            alt="Diametric Builds A-08 architectural residence elevation"
+            loading="lazy"
+          />
+        </figure>
+
+        <div class="db-phil-story-band">
+          <blockquote class="db-founder-quote db-phil-quote db-sec-reveal">
+            &ldquo;The real architecture is defined through the structural form, it&rsquo;s time to look beyond the
+            plans and elevation and should be focused more towards user centric experience.&rdquo;
+            <footer>&mdash; Ar. Gagan Virdi, Founder</footer>
+          </blockquote>
+
+          <div class="db-phil-support-pair db-sec-reveal">
+            <figure class="db-phil-subframe db-phil-subframe-a">
+              <img
+                src="/images/projects/about-2.jpg"
+                alt="Diametric Builds Vaibhav Tomar residence interior craftsmanship"
+                loading="lazy"
+              />
+            </figure>
+            <figure class="db-phil-subframe db-phil-subframe-b">
+              <img
+                src="/images/projects/about-3.jpg"
+                alt="Diametric Builds Vansikha Hotel architectural facade"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+
+        <div class="db-phil-footer-strip db-sec-reveal">
+          <div class="db-studio-metrics db-phil-metrics">
+            <div class="db-metric-cell">
+              <span class="db-metric-val">38+</span>
+              <span class="db-metric-lbl">Projects</span>
+            </div>
+            <div class="db-metric-cell">
+              <span class="db-metric-val">40+</span>
+              <span class="db-metric-lbl">Years Team Experience</span>
+            </div>
+            <div class="db-metric-cell">
+              <span class="db-metric-val">1,506,830+</span>
+              <span class="db-metric-lbl">Sq.Ft Area Covered</span>
+            </div>
+          </div>
+
+          <div class="db-awards-table db-phil-awards">
+            <div class="db-award-row"><span>2023</span><span>Future Award &mdash; Construction + Design</span></div>
+            <div class="db-award-row"><span>2023</span><span>Best Residential Design (&lt; 250 sq m)</span></div>
+            <div class="db-award-row"><span>2021</span><span>Best Housing Construction Award</span></div>
+            <div class="db-award-row"><span>2019</span><span>Best Housing Design Award</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 (Warm Ivory #F5F0EB) — Interiors & Client Perspectives -->
+    <section id="interiors" class="db-editorial-section db-surface-alabaster db-interiors-section">
+      <div class="db-interiors-head">
+        <div class="db-interiors-title-col">
+          <div class="db-section-kicker db-sec-reveal"><span class="db-kicker-wine">03</span> / INTERIOR ARTICULATION</div>
+          <h2 class="db-sec-title-editorial db-sec-reveal">
+            INTERIOR<br />ARTICULATION
+          </h2>
+        </div>
+        <div class="db-interiors-copy-col">
+          <p class="db-editorial-body db-sec-reveal">
+            Every interior surface, millwork detail, and lighting cove is engineered alongside the structural shell
+            so spatial proportions remain seamless from concept through turnkey handover.
+          </p>
+          <div class="db-process-grid db-sec-reveal">
+            <div class="db-process-cell"><span>01</span><span>Plan Approvals</span></div>
+            <div class="db-process-cell"><span>02</span><span>Concept &amp; 3D</span></div>
+            <div class="db-process-cell"><span>03</span><span>1:1 Site Execution</span></div>
+            <div class="db-process-cell"><span>04</span><span>Turnkey Handover</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Large Cinematic Interior Feature + Supporting Pair -->
+      <div class="db-interiors-editorial db-sec-reveal">
+        <figure class="db-interiors-lead">
+          <img src="/images/projects/vaibhav-tomar-2.jpg" alt="Double-height living room interior articulation" loading="lazy" />
+        </figure>
+        <div class="db-interiors-pair">
+          <figure class="db-interiors-side">
+            <img src="/images/projects/vaibhav-tomar-3.jpg" alt="Sculpted island kitchen interior" loading="lazy" />
+          </figure>
+          <figure class="db-interiors-side">
+            <img src="/images/projects/vaibhav-tomar-1.jpg" alt="Private suite interior detailing" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+
+      <div class="db-marquee-wrap db-sec-reveal" aria-label="Client Review Compliments">
+        <div class="db-marquee-header">
+          <span>CLIENT PERSPECTIVES</span>
+          <span>VERIFIED TURNKEY DELIVERIES &middot; NCR &amp; INDIA</span>
+        </div>
+        <div class="db-marquee">
+          <div class="db-marquee-track">
+            <article class="db-review-card">
+              <p class="db-review-quote">
+                &ldquo;Every detail, from foundation to finishing, was executed with precision and care. Delivered on
+                time
+                with complete transparency.&rdquo;
+              </p>
+              <div class="db-review-meta">
+                <span class="db-review-author">Nancy Sharma</span>
+                <span class="db-review-scope">Turnkey Residence &middot; NCR</span>
+              </div>
+            </article>
+            <article class="db-review-card">
+              <p class="db-review-quote">
+                &ldquo;Their 340-point site inspection discipline meant we never had to chase contractors. Weekly
+                updates
+                made remote NRI supervision effortless.&rdquo;
+              </p>
+              <div class="db-review-meta">
+                <span class="db-review-author">Tyagi Family</span>
+                <span class="db-review-scope">Custom Villa &middot; Ghaziabad</span>
+              </div>
+            </article>
+            <article class="db-review-card">
+              <p class="db-review-quote">
+                &ldquo;The transition between the 3D concept and the built travertine elevation was remarkably faithful.
+                Rare architectural accountability.&rdquo;
+              </p>
+              <div class="db-review-meta">
+                <span class="db-review-author">Taiyab Residence</span>
+                <span class="db-review-scope">Architecture &amp; Interiors &middot; Greater Noida</span>
+              </div>
+            </article>
+            <article class="db-review-card">
+              <p class="db-review-quote">
+                &ldquo;From statutory approvals to bespoke chandelier lighting and millwork, Diametric handled every
+                phase
+                under one accountable team.&rdquo;
+              </p>
+              <div class="db-review-meta">
+                <span class="db-review-author">Ashiyana Homeowners</span>
+                <span class="db-review-scope">Row Housing &middot; Greater Noida West</span>
+              </div>
+            </article>
+            <!-- Duplicated track for seamless infinite loop -->
+            <article class="db-review-card" aria-hidden="true">
+              <p class="db-review-quote">
+                &ldquo;Every detail, from foundation to finishing, was executed with precision and care. Delivered on
+                time
+                with complete transparency.&rdquo;
+              </p>
+              <div class="db-review-meta">
+                <span class="db-review-author">Nancy Sharma</span>
+                <span class="db-review-scope">Turnkey Residence &middot; NCR</span>
+              </div>
+            </article>
+            <article class="db-review-card" aria-hidden="true">
+              <p class="db-review-quote">
+                &ldquo;Their 340-point site inspection discipline meant we never had to chase contractors. Weekly
+                updates
+                made remote NRI supervision effortless.&rdquo;
+              </p>
+              <div class="db-review-meta">
+                <span class="db-review-author">Tyagi Family</span>
+                <span class="db-review-scope">Custom Villa &middot; Ghaziabad</span>
+              </div>
+            </article>
+            <article class="db-review-card" aria-hidden="true">
+              <p class="db-review-quote">
+                &ldquo;The transition between the 3D concept and the built travertine elevation was remarkably faithful.
+                Rare architectural accountability.&rdquo;
+              </p>
+              <div class="db-review-meta">
+                <span class="db-review-author">Taiyab Residence</span>
+                <span class="db-review-scope">Architecture &amp; Interiors &middot; Greater Noida</span>
+              </div>
+            </article>
+            <article class="db-review-card" aria-hidden="true">
+              <p class="db-review-quote">
+                &ldquo;From statutory approvals to bespoke chandelier lighting and millwork, Diametric handled every
+                phase
+                under one accountable team.&rdquo;
+              </p>
+              <div class="db-review-meta">
+                <span class="db-review-author">Ashiyana Homeowners</span>
+                <span class="db-review-scope">Row Housing &middot; Greater Noida West</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3B (Continuous Flowing Architectural Exhibition Gallery) — Separate from Projects -->
+    <section id="gallery" class="db-gallery-section db-surface-limestone-studio">
+      <div class="db-gallery-header db-sec-reveal">
+        <div>
+          <div class="db-section-kicker"><span class="db-kicker-wine">03B</span> / ARCHITECTURAL EXHIBITION</div>
+          <h2 class="db-sec-title-editorial">STUDIO GALLERY</h2>
+        </div>
+
+        <div id="gallery-filters" class="db-gallery-filters" role="tablist" aria-label="Gallery Categories">
+          <button type="button" class="db-gal-filter is-active" data-filter="all" role="tab" aria-selected="true">ALL</button>
+          <button type="button" class="db-gal-filter" data-filter="architecture" role="tab" aria-selected="false">ARCHITECTURE</button>
+          <button type="button" class="db-gal-filter" data-filter="interiors" role="tab" aria-selected="false">INTERIORS</button>
+          <button type="button" class="db-gal-filter" data-filter="details" role="tab" aria-selected="false">DETAILS</button>
+        </div>
+      </div>
+
+      <div id="gallery-flow" class="db-gallery-flow"></div>
+    </section>
+
+    <!-- SECTION 4 (Clean Deep Wine Editorial Packages & Services) -->
+    <section id="packages" class="db-packages-section db-wine-packages">
+
+      <div class="db-packages-inner">
+        <div class="db-packages-header db-sec-reveal">
+          <div>
+            <div class="db-section-kicker db-kicker-light">04 / TURNKEY PACKAGES</div>
+            <h2 class="db-sec-title-inline">TURNKEY PACKAGES &amp; SERVICES</h2>
+          </div>
+          <div class="db-pkg-tabs" role="tablist" aria-label="Construction Packages">
+            <button type="button" class="db-pkg-tab is-active" data-pkg="moon" role="tab" aria-selected="true">
+              Moon &middot; &#8377;1,850 / sq.ft
+            </button>
+            <button type="button" class="db-pkg-tab" data-pkg="earth" role="tab" aria-selected="false">
+              Earth &middot; &#8377;2,250 / sq.ft
+            </button>
+            <button type="button" class="db-pkg-tab" data-pkg="sun" role="tab" aria-selected="false">
+              Sun &middot; &#8377;2,650 / sq.ft
+            </button>
+          </div>
+        </div>
+
+        <div id="pkg-grid" class="db-pkg-specs db-sec-reveal"></div>
+
+        <div class="db-services-row db-sec-reveal">
+          <div class="db-srv-item">
+            <h3>Architecture Consultation</h3>
+            <p>Luxury private residences to integrated masterplans.</p>
+          </div>
+          <div class="db-srv-item">
+            <h3>Full Turnkey Delivery</h3>
+            <p>Single-point engineering, site management and 340+ QA checks.</p>
+          </div>
+          <div class="db-srv-item">
+            <h3>NRI / International</h3>
+            <p>Transparent remote construction delivery across India.</p>
+          </div>
+          <div class="db-srv-item">
+            <h3>Bespoke Interiors</h3>
+            <p>Material palettes, custom millwork and lighting curation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 & FOOTER WRAPPER (Sticky Shrink CTA + Frosted Glass Slide-Over Footer) -->
+    <div class="db-closing-stage">
+      <section id="inquiry" class="db-inquiry-sticky db-surface-limestone">
+        <div id="inquiry-inner" class="db-inquiry-inner">
+          <h2 class="db-sec-title db-pos-mid-left db-sec-reveal">
+            LET&rsquo;S BUILD<br />YOUR VISION
+          </h2>
+
+          <div class="db-contact-cluster db-pos-top-right db-text-right db-sec-reveal">
+            <a href="mailto:support@diametricbuilds.com" class="db-contact-mail">support@diametricbuilds.com</a>
+            <p class="db-contact-sub">+91-9266822566 &middot; TS-1801, Floor 17, Galaxy Blue Sapphire, Greater Noida
+              West, UP</p>
+          </div>
+
+          <form id="enquiry-form" class="db-enquiry-bar db-pos-bottom-left db-sec-reveal">
+            <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required />
+            <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number" required />
+            <input type="text" name="plot" placeholder="Plot Location (e.g. Greater Noida)" aria-label="Plot Location"
+              required />
+            <button type="submit">Request Consultation &rarr;</button>
+            <span id="form-status" class="db-form-status" aria-live="polite"></span>
+          </form>
+
+          <a href="#top" class="db-cta-rect db-pos-bottom-right db-sec-reveal">
+            Back to Top &uarr;
+          </a>
+        </div>
+        <div id="inquiry-dim" class="db-inquiry-dim" aria-hidden="true"></div>
+      </section>
+
+      <footer class="db-footer-glass">
+        <div class="db-footer-top">
+          <div class="db-footer-brand-block">
+            <div class="db-footer-wordmark">DIAMETRIC BUILDS</div>
+            <p class="db-footer-address">
+              TS-1801, Floor 17, Galaxy Blue Sapphire Plaza<br />
+              Greater Noida West, Uttar Pradesh 201309 &middot; +91-9266822566
+            </p>
+          </div>
+
+          <div class="db-footer-cols">
+            <nav class="db-footer-col" aria-label="Studio Links">
+              <div class="db-footer-col-title">STUDIO</div>
+              <a href="#projects">Selected Projects</a>
+              <a href="#studio">About Studio</a>
+              <a href="#interiors">Interiors &amp; Process</a>
+              <a href="#packages">Turnkey Packages</a>
+            </nav>
+            <div class="db-footer-col">
+              <div class="db-footer-col-title">CONNECT</div>
+              <a href="https://www.instagram.com/diametricbuilds/" target="_blank"
+                rel="noopener noreferrer">Instagram</a>
+              <a href="https://www.linkedin.com/company/diametric-builds/" target="_blank"
+                rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://www.youtube.com/@diametricbuilds" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="db-footer-bottom">
+          <div class="db-footer-legal">
+            <span>&copy; 2026 DIAMETRIC BUILDS PVT. LTD.</span>
+            <span>100% INNOVATIVE &middot; TRANSPARENCY &middot; ASSURANCE &middot; COMMITMENT</span>
+          </div>
+
+          <div class="db-footer-support">
+            <span class="db-footer-support-label">DIRECT STUDIO &amp; PROJECT INQUIRIES</span>
+            <div class="db-footer-email-row">
+              <a href="mailto:support@diametricbuilds.com" class="db-footer-email">support@diametricbuilds.com</a>
+              <button type="button" id="copy-email-btn" class="db-copy-email-btn"
+                data-email="support@diametricbuilds.com" aria-label="Copy support email address">
+                COPY
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+</body>
+
+</html>
