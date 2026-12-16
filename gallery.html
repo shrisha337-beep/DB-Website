@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Studio Gallery | Diametric Builds</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header id="topbar" class="db-topbar is-light-surface">
+      <a href="/" class="db-brand">
+        <img src="/images/diametric-logo.png" alt="" class="db-logo-mark" />
+        <span>DIAMETRIC BUILDS</span>
+      </a>
+      <div class="db-nav-wrap">
+        <nav class="db-nav" aria-label="Primary Navigation">
+          <a href="/projects.html">PROJECTS</a>
+          <a href="/about.html">ABOUT</a>
+          <a href="/interiors.html">INTERIORS</a>
+          <a href="/packages.html">PACKAGES</a>
+          <a href="/contact.html">CONTACT</a>
+        </nav>
+        <button id="menu-toggle" type="button" class="db-menu-toggle" aria-label="Open Studio Navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div id="nav-drawer" class="db-drawer" role="dialog" aria-modal="true" aria-label="Studio Navigation" hidden>
+      <button id="drawer-close" type="button" class="db-drawer-close">CLOSE</button>
+      <nav class="db-drawer-links">
+        <a href="/">Home</a>
+        <a href="/projects.html">Selected Projects</a>
+        <a href="/gallery.html">Studio Gallery</a>
+        <a href="/about.html">About Studio</a>
+        <a href="/interiors.html">Interiors</a>
+        <a href="/packages.html">Turnkey Packages</a>
+        <a href="/contact.html">Contact Us</a>
+      </nav>
+    </div>
+
+    <main>
+      <section id="gallery" class="db-gallery-section db-surface-limestone-studio db-subpage-pad">
+        <div class="db-gallery-header">
+          <div>
+            <div class="db-section-kicker"><span class="db-kicker-wine">GALLERY</span> / ARCHITECTURAL EXHIBITION</div>
+            <h1 class="db-sec-title-editorial">STUDIO GALLERY</h1>
+          </div>
+
+          <div id="gallery-filters" class="db-gallery-filters" role="tablist" aria-label="Gallery Categories">
+            <button type="button" class="db-gal-filter is-active" data-filter="all" role="tab" aria-selected="true">ALL</button>
+            <button type="button" class="db-gal-filter" data-filter="architecture" role="tab" aria-selected="false">ARCHITECTURE</button>
+            <button type="button" class="db-gal-filter" data-filter="interiors" role="tab" aria-selected="false">INTERIORS</button>
+            <button type="button" class="db-gal-filter" data-filter="details" role="tab" aria-selected="false">DETAILS</button>
+          </div>
+        </div>
+
+        <div id="gallery-flow" class="db-gallery-flow"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

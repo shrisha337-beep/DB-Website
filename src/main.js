@@ -44,7 +44,7 @@ const lightSurfaceSections = Array.from(
 
 function updateTopbarSurface() {
   if (!topbar) return;
-  const scrolled = window.scrollY > 40;
+  const scrolled = window.scrollY > 40 || !heroStage;
   const headerBottom = topbar.getBoundingClientRect().bottom * 0.6;
   const overLight = lightSurfaceSections.some((sec) => {
     const r = sec.getBoundingClientRect();
@@ -146,12 +146,15 @@ if (mediaSwitcher) {
 setActiveSlide(0);
 startAutoCycle();
 
-// 3. Authentic 11-Project Portfolio Stream & Full-Screen Architectural Overlay
+// 3. Authentic 11-Project Portfolio Grid, Filter Bar & Split-Screen Viewer
 const PROJECTS = [
   {
     id: 'royal-homes',
     title: 'Royal Homes',
     meta: 'Greater Noida, Uttar Pradesh · Row Housing',
+    cat: 'villas',
+    loc: 'greater-noida',
+    scope: 'exterior',
     desc: 'Multi-residence row housing development in Greater Noida combining rhythmic elevation geometry, private terraces, and turnkey structural execution.',
     images: [
       '/images/projects/royal-homes-1.jpg',
@@ -166,6 +169,9 @@ const PROJECTS = [
     id: 'ashiyana-villas',
     title: 'Ashiyana Villas',
     meta: 'Greater Noida, Uttar Pradesh · Row Housing & Commercial',
+    cat: 'villas',
+    loc: 'greater-noida',
+    scope: 'exterior',
     desc: 'Row housing and commercial frontage in Greater Noida articulated through clean cantilevered balconies, recessed glazing, and warm stone cladding.',
     images: [
       '/images/projects/ashiyana-1.jpg',
@@ -179,6 +185,9 @@ const PROJECTS = [
     id: 'vaibhav-tomar-residence',
     title: 'Mr. Vaibhav Tomar Residence',
     meta: 'Delhi NCR · Residential Interior Architecture',
+    cat: 'residences',
+    loc: 'delhi-ncr',
+    scope: 'interior',
     desc: 'Bespoke interior architecture spanning the double-height living room, island kitchen, modular culinary zone, and private bedroom suites.',
     images: [
       '/images/projects/vaibhav-tomar-1.jpg',
@@ -192,6 +201,9 @@ const PROJECTS = [
     id: 'vansikha-hotel',
     title: 'Vansikha Hotel',
     meta: 'Raj Nagar Extension, Uttar Pradesh · Commercial Space',
+    cat: 'commercial',
+    loc: 'ghaziabad',
+    scope: 'exterior',
     desc: 'Contemporary hospitality facade and vertical commercial elevation engineered in Raj Nagar Extension.',
     images: [
       '/images/projects/vansikha-1.jpg',
@@ -203,6 +215,9 @@ const PROJECTS = [
     id: 'gurudwara',
     title: 'Gurudwara',
     meta: 'Spiritual Space · Architecture & Execution',
+    cat: 'commercial',
+    loc: 'delhi-ncr',
+    scope: 'exterior',
     desc: 'Sacred architectural sanctuary balancing serene volumetric proportions, ceremonial gathering halls, and warm daylight.',
     images: [
       '/images/projects/gurudwara-1.jpg',
@@ -214,6 +229,9 @@ const PROJECTS = [
     id: 'a-08',
     title: 'A - 08',
     meta: 'Residential · Custom Residence',
+    cat: 'residences',
+    loc: 'delhi-ncr',
+    scope: 'exterior',
     desc: 'Private contemporary residence featuring sculpted horizontal slab projections and integrated architectural lighting.',
     images: [
       '/images/projects/a08-1.png',
@@ -224,6 +242,9 @@ const PROJECTS = [
     id: 'dagar-residence',
     title: 'Dagar Residence',
     meta: 'Apartments · Multi-Unit Residential',
+    cat: 'residences',
+    loc: 'delhi-ncr',
+    scope: 'exterior',
     desc: 'Multi-level apartment block organized around clean balcony rhythms and durable exterior finishes.',
     images: [
       '/images/projects/dagar-1.jpg',
@@ -234,6 +255,9 @@ const PROJECTS = [
     id: 'dr-taiyab-residence',
     title: 'Dr. Taiyab Residence',
     meta: 'Greater Noida, Uttar Pradesh · Custom Residence',
+    cat: 'residences',
+    loc: 'greater-noida',
+    scope: 'exterior',
     desc: 'Custom private residence in Greater Noida designed with bold rectilinear massing and warm timber-toned accents.',
     images: ['/images/projects/taiyab-1.png'],
   },
@@ -241,6 +265,9 @@ const PROJECTS = [
     id: 'tyagi-residence',
     title: 'Tyagi Residence',
     meta: 'Ghaziabad, Uttar Pradesh · Residential',
+    cat: 'residences',
+    loc: 'ghaziabad',
+    scope: 'exterior',
     desc: 'Private residence in Ghaziabad crafted with layered facade screens, recessed glazing, and balanced street presence.',
     images: ['/images/projects/tyagi-1.jpg'],
   },
@@ -248,6 +275,9 @@ const PROJECTS = [
     id: 'machod-villas',
     title: 'Machod Villas',
     meta: 'Residential Villas · Architecture',
+    cat: 'villas',
+    loc: 'delhi-ncr',
+    scope: 'exterior',
     desc: 'Villa development articulated with clean geometric volumes and private outdoor living terraces.',
     images: ['/images/projects/machod-1.png'],
   },
@@ -255,206 +285,196 @@ const PROJECTS = [
     id: 'b-47',
     title: 'B - 47',
     meta: 'Residential · Custom Residence',
+    cat: 'residences',
+    loc: 'delhi-ncr',
+    scope: 'exterior',
     desc: 'Modern private residence integrating louvered facade screening with sheltered terrace overhangs.',
     images: ['/images/projects/b47-1.jpg'],
   },
 ];
 
-const inlinePanel = document.getElementById('showcase-inline-panel');
-const inlineCount = document.getElementById('inline-proj-count');
-const inlineMeta = document.getElementById('inline-proj-meta');
-const inlineTitle = document.getElementById('inline-proj-title');
-const inlineDesc = document.getElementById('inline-proj-desc');
-const inlineGallery = document.getElementById('inline-gallery');
-const inlineScrollBody = document.getElementById('inline-scroll-body');
-const inlineCloseBtn = document.getElementById('inline-close-btn');
-const inlinePrevBtn = document.getElementById('inline-prev-btn');
-const inlineNextBtn = document.getElementById('inline-next-btn');
+const projGrid = document.getElementById('proj-grid');
+const projVisibleCount = document.getElementById('proj-visible-count');
+const projCatTabs = Array.from(document.querySelectorAll('.db-proj-cat-tab'));
+const projLocFilter = document.getElementById('proj-loc-filter');
+const projScopeFilter = document.getElementById('proj-scope-filter');
 
-let activeInlineIdx = 0;
-let lastFocusedCard = null;
+const splitOverlay = document.getElementById('proj-split-overlay');
+const splitMainImg = document.getElementById('split-main-img');
+const splitProjCounter = document.getElementById('split-proj-counter');
+const splitProjMeta = document.getElementById('split-proj-meta');
+const splitProjTitle = document.getElementById('split-proj-title');
+const splitProjDesc = document.getElementById('split-proj-desc');
+const splitImgCounter = document.getElementById('split-img-counter');
+const splitThumbList = document.getElementById('split-thumb-list');
+const splitCloseBtn = document.getElementById('split-close-btn');
+const splitImgPrev = document.getElementById('split-img-prev');
+const splitImgNext = document.getElementById('split-img-next');
+const splitProjPrev = document.getElementById('split-proj-prev');
+const splitProjNext = document.getElementById('split-proj-next');
 
-function renderInlineProject(idx) {
-  const count = PROJECTS.length;
-  activeInlineIdx = ((idx % count) + count) % count;
-  const proj = PROJECTS[activeInlineIdx];
-  if (!proj) return;
+let activeCat = 'all';
+let activeProjIdx = 0;
+let activeImgIdx = 0;
+let lastGridTrigger = null;
 
-  if (inlineCount) inlineCount.textContent = `${String(activeInlineIdx + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
-  if (inlineMeta) inlineMeta.textContent = proj.meta;
-  if (inlineTitle) inlineTitle.textContent = proj.title;
-  if (inlineDesc) inlineDesc.textContent = proj.desc;
-  if (inlineGallery) {
-    inlineGallery.innerHTML = proj.images
-      .map(
-        (src, i) => `
-          <figure class="${i === 0 ? 'is-lead' : ''}">
-            <img src="${src}" alt="${proj.title} — View ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}" />
-          </figure>
-        `,
-      )
-      .join('');
+function setSplitImage(imgIdx) {
+  const proj = PROJECTS[activeProjIdx];
+  if (!proj || !splitMainImg) return;
+  const total = proj.images.length;
+  activeImgIdx = ((imgIdx % total) + total) % total;
+  splitMainImg.src = proj.images[activeImgIdx];
+  splitMainImg.alt = `${proj.title} — Photograph ${activeImgIdx + 1}`;
+  if (splitImgCounter) {
+    splitImgCounter.textContent = `${String(activeImgIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
   }
-  if (inlineScrollBody) inlineScrollBody.scrollTop = 0;
-}
-
-function openInlineProject(idx, triggerEl) {
-  if (!inlinePanel) return;
-  lastFocusedCard = triggerEl || document.activeElement;
-  renderInlineProject(idx);
-  inlinePanel.hidden = false;
-  requestAnimationFrame(() => {
-    inlinePanel.classList.add('is-open');
-    inlineCloseBtn?.focus();
+  splitThumbList?.querySelectorAll('.db-proj-thumb-btn').forEach((btn, i) => {
+    btn.classList.toggle('is-active', i === activeImgIdx);
   });
 }
 
-function closeInlineProject() {
-  if (!inlinePanel || inlinePanel.hidden) return;
-  inlinePanel.classList.remove('is-open');
+function renderSplitProject(projIdx) {
+  const total = PROJECTS.length;
+  activeProjIdx = ((projIdx % total) + total) % total;
+  const proj = PROJECTS[activeProjIdx];
+  if (!proj) return;
+
+  if (splitProjCounter) {
+    splitProjCounter.textContent = `${String(activeProjIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  }
+  if (splitProjMeta) splitProjMeta.textContent = proj.meta;
+  if (splitProjTitle) splitProjTitle.textContent = proj.title;
+  if (splitProjDesc) splitProjDesc.textContent = proj.desc;
+
+  if (splitThumbList) {
+    splitThumbList.innerHTML = proj.images
+      .map(
+        (src, i) => `
+          <button type="button" class="db-proj-thumb-btn ${i === 0 ? 'is-active' : ''}" data-thumb-idx="${i}">
+            <img src="${src}" alt="${proj.title} — View ${i + 1}" loading="lazy" />
+            <span>View ${String(i + 1).padStart(2, '0')}</span>
+          </button>
+        `,
+      )
+      .join('');
+    splitThumbList.querySelectorAll('.db-proj-thumb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-thumb-idx'));
+        if (!Number.isNaN(idx)) setSplitImage(idx);
+      });
+    });
+  }
+
+  setSplitImage(0);
+}
+
+function openSplitProject(projIdx, triggerEl) {
+  if (!splitOverlay) return;
+  lastGridTrigger = triggerEl || document.activeElement;
+  renderSplitProject(projIdx);
+  splitOverlay.hidden = false;
+  requestAnimationFrame(() => {
+    splitOverlay.classList.add('is-open');
+    splitCloseBtn?.focus();
+  });
+}
+
+function closeSplitProject() {
+  if (!splitOverlay || splitOverlay.hidden) return;
+  splitOverlay.classList.remove('is-open');
   const finish = () => {
-    inlinePanel.hidden = true;
-    lastFocusedCard?.focus?.();
+    splitOverlay.hidden = true;
+    lastGridTrigger?.focus?.();
   };
   if (prefersReducedMotion) {
     finish();
   } else {
-    window.setTimeout(finish, 360);
+    window.setTimeout(finish, 320);
   }
 }
 
-inlineCloseBtn?.addEventListener('click', closeInlineProject);
-inlinePrevBtn?.addEventListener('click', () => {
-  const next = activeInlineIdx - 1;
-  renderInlineProject(next);
-  goToShowcaseIndex(next);
-});
-inlineNextBtn?.addEventListener('click', () => {
-  const next = activeInlineIdx + 1;
-  renderInlineProject(next);
-  goToShowcaseIndex(next);
-});
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && inlinePanel && !inlinePanel.hidden) {
-    closeInlineProject();
-  }
-});
+function renderProjectsGrid() {
+  if (!projGrid) return;
+  const locVal = projLocFilter?.value || 'all';
+  const scopeVal = projScopeFilter?.value || 'all';
 
-const showcaseSection = document.getElementById('projects');
-const showcaseViewport = document.getElementById('showcase-viewport');
-const showcaseTrack = document.getElementById('showcase-track');
-const showcaseCurrNum = document.getElementById('showcase-curr-num');
-const exfullMeta = document.getElementById('exfull-meta');
-const exfullTitle = document.getElementById('exfull-title');
-const exfullTicks = document.getElementById('exfull-ticks');
-const showcasePrevBtn = document.getElementById('showcase-prev');
-const showcaseNextBtn = document.getElementById('showcase-next');
-
-let activeShowcaseIdx = 0;
-let exSlides = [];
-let exTickBtns = [];
-
-function updateShowcase(idx) {
-  const count = PROJECTS.length;
-  const next = ((idx % count) + count) % count;
-  activeShowcaseIdx = next;
-  const proj = PROJECTS[next];
-  if (!proj) return;
-
-  exSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === next));
-  exTickBtns.forEach((btn, i) => {
-    const isAct = i === next;
-    btn.classList.toggle('is-active', isAct);
-    btn.setAttribute('aria-pressed', String(isAct));
+  const filtered = PROJECTS.map((proj, idx) => ({ proj, idx })).filter(({ proj }) => {
+    if (activeCat !== 'all' && proj.cat !== activeCat) return false;
+    if (locVal !== 'all' && proj.loc !== locVal) return false;
+    if (scopeVal !== 'all' && proj.scope !== scopeVal) return false;
+    return true;
   });
 
-  if (showcaseCurrNum) showcaseCurrNum.textContent = `${String(next + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
-  if (exfullMeta) exfullMeta.textContent = proj.meta;
-  if (exfullTitle) exfullTitle.textContent = proj.title;
-  if (showcaseViewport) showcaseViewport.setAttribute('aria-label', `Explore ${proj.title} photographs`);
-}
+  if (projVisibleCount) projVisibleCount.textContent = String(filtered.length);
 
-function goToShowcaseIndex(targetIdx) {
-  updateShowcase(targetIdx);
-}
+  if (filtered.length === 0) {
+    projGrid.innerHTML = '<p class="db-proj-empty">No projects match the selected filters. Reset filters to view all 11 works.</p>';
+    return;
+  }
 
-if (showcaseTrack) {
-  showcaseTrack.innerHTML = PROJECTS.map(
-    (proj, idx) => `
-      <div class="db-exfull-slide ${idx === 0 ? 'is-active' : ''}" data-ex-idx="${idx}">
-        <img src="${proj.images[0]}" alt="${proj.title}" loading="${idx < 3 ? 'eager' : 'lazy'}" />
-      </div>
-    `,
-  ).join('');
-  exSlides = Array.from(showcaseTrack.querySelectorAll('.db-exfull-slide'));
-
-  if (exfullTicks) {
-    exfullTicks.innerHTML = PROJECTS.map(
-      (proj, idx) => `
-        <button type="button" class="db-exfull-tick ${idx === 0 ? 'is-active' : ''}" data-tick-idx="${idx}" aria-label="${proj.title}" aria-pressed="${idx === 0}">
-          ${String(idx + 1).padStart(2, '0')}
-        </button>
+  projGrid.innerHTML = filtered
+    .map(
+      ({ proj, idx }) => `
+        <article class="db-proj-card" tabindex="0" role="button" data-proj-idx="${idx}" aria-label="Explore ${proj.title}">
+          <img src="${proj.images[0]}" alt="${proj.title}" loading="${idx < 4 ? 'eager' : 'lazy'}" />
+          <div class="db-proj-card-scrim" aria-hidden="true"></div>
+          <div class="db-proj-card-overlay">
+            <h2 class="db-proj-card-title">${proj.title}</h2>
+            <p class="db-proj-card-meta">${proj.meta}</p>
+            <div class="db-proj-card-hover-reveal">
+              <span class="db-proj-card-btn">Explore Project</span>
+              <span class="db-proj-card-count">${proj.images.length} ${proj.images.length === 1 ? 'Photograph' : 'Photographs'}</span>
+            </div>
+          </div>
+        </article>
       `,
-    ).join('');
-    exTickBtns = Array.from(exfullTicks.querySelectorAll('.db-exfull-tick'));
-    exTickBtns.forEach((btn, idx) => btn.addEventListener('click', () => updateShowcase(idx)));
-  }
+    )
+    .join('');
 
-  showcaseViewport?.addEventListener('click', () => openInlineProject(activeShowcaseIdx, showcaseViewport));
-  showcaseViewport?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openInlineProject(activeShowcaseIdx, showcaseViewport);
-    }
-  });
-
-  let wheelCooldown = 0;
-  showcaseViewport?.addEventListener(
-    'wheel',
-    (e) => {
-      const useHoriz = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-      const delta = useHoriz ? e.deltaX : e.deltaY;
-      if (Math.abs(delta) < 14) return;
-      const dir = delta > 0 ? 1 : -1;
-      const atStart = activeShowcaseIdx === 0 && dir < 0;
-      const atEnd = activeShowcaseIdx === PROJECTS.length - 1 && dir > 0;
-      if (!useHoriz && (atStart || atEnd)) return;
-      e.preventDefault();
-      const now = performance.now();
-      if (now - wheelCooldown < 360) return;
-      wheelCooldown = now;
-      updateShowcase(activeShowcaseIdx + dir);
-    },
-    { passive: false },
-  );
-
-  let touchStartX = 0;
-  let touchStartY = 0;
-  showcaseViewport?.addEventListener(
-    'touchstart',
-    (e) => {
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    },
-    { passive: true },
-  );
-  showcaseViewport?.addEventListener(
-    'touchend',
-    (e) => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
-        updateShowcase(activeShowcaseIdx + (dx < 0 ? 1 : -1));
+  projGrid.querySelectorAll('.db-proj-card').forEach((card) => {
+    const idx = Number(card.getAttribute('data-proj-idx'));
+    card.addEventListener('click', () => openSplitProject(idx, card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSplitProject(idx, card);
       }
-    },
-    { passive: true },
-  );
-
-  updateShowcase(0);
+    });
+  });
 }
 
-showcasePrevBtn?.addEventListener('click', () => updateShowcase(activeShowcaseIdx - 1));
-showcaseNextBtn?.addEventListener('click', () => updateShowcase(activeShowcaseIdx + 1));
+if (projGrid) {
+  projCatTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeCat = tab.getAttribute('data-cat') || 'all';
+      projCatTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      renderProjectsGrid();
+    });
+  });
+
+  projLocFilter?.addEventListener('change', renderProjectsGrid);
+  projScopeFilter?.addEventListener('change', renderProjectsGrid);
+
+  splitCloseBtn?.addEventListener('click', closeSplitProject);
+  splitImgPrev?.addEventListener('click', () => setSplitImage(activeImgIdx - 1));
+  splitImgNext?.addEventListener('click', () => setSplitImage(activeImgIdx + 1));
+  splitProjPrev?.addEventListener('click', () => renderSplitProject(activeProjIdx - 1));
+  splitProjNext?.addEventListener('click', () => renderSplitProject(activeProjIdx + 1));
+
+  window.addEventListener('keydown', (e) => {
+    if (!splitOverlay || splitOverlay.hidden) return;
+    if (e.key === 'Escape') closeSplitProject();
+    if (e.key === 'ArrowLeft') setSplitImage(activeImgIdx - 1);
+    if (e.key === 'ArrowRight') setSplitImage(activeImgIdx + 1);
+  });
+
+  renderProjectsGrid();
+}
+
 
 // 3b. Continuous Flowing Studio Gallery (Shared Image Library, Separate Presentation)
 const GALLERY_ITEMS = [
@@ -586,49 +606,89 @@ enquiryForm?.addEventListener('submit', (e) => {
   enquiryForm.reset();
 });
 
-// 6. Image-First Hero Opening Sequence (0-2s photo only, 2-3s nav, 3-4s text)
-function startHeroReveal() {
-  const revealTargets = [topbar, heroCopy, mediaSwitcher, scrollCue].filter(Boolean);
-  if (prefersReducedMotion) {
+// 6. Preloader-to-Hero Entrance (700ms opacity fade while first hero render is already visible underneath)
+function runHeroEntrance() {
+  if (!heroStage || prefersReducedMotion) return;
+  const master = gsap.timeline();
+  master
+    .from('.db-reveal-item', { yPercent: 105, opacity: 0, duration: 1.0, stagger: 0.12, ease: 'power3.out' })
+    .from('#hero-hairline', { scaleX: 0, duration: 0.85, ease: 'power3.out' }, '-=0.65')
+    .from('#hero-tag', { y: 14, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6')
+    .from([mediaSwitcher, scrollCue], { opacity: 0, y: 12, duration: 0.75, stagger: 0.08, ease: 'power2.out' }, '-=0.55');
+}
+
+function startPreloaderToHero() {
+  if (!preloader) {
     document.body.classList.remove('db-hero-awaiting');
     return;
   }
 
-  gsap.set(topbar, { opacity: 0, y: -10, visibility: 'visible', pointerEvents: 'none' });
-  gsap.set([heroCopy, mediaSwitcher, scrollCue], { opacity: 0, visibility: 'visible', pointerEvents: 'none' });
-  document.body.classList.remove('db-hero-awaiting');
+  const firstHeroImg = heroSlides[0];
+  let finished = false;
 
-  const master = gsap.timeline();
-  master
-    // 2.0s - 3.0s: Reveal brand name and navigation
-    .to(topbar, {
-      opacity: 1,
-      y: 0,
-      duration: 0.9,
-      ease: 'power2.out',
-      onComplete: () => {
-        if (topbar) topbar.style.pointerEvents = 'auto';
-      },
-    }, 2.0)
-    // 3.0s - 4.0s: Reveal hero heading, hairline, discipline tag, ticks & scroll cue
-    .to(heroCopy, { opacity: 1, duration: 0.1 }, 3.0)
-    .from('.db-reveal-item', { yPercent: 105, opacity: 0, duration: 0.95, stagger: 0.11, ease: 'power3.out' }, 3.0)
-    .from('#hero-hairline', { scaleX: 0, duration: 0.7, ease: 'power3.out' }, 3.25)
-    .from('#hero-tag', { y: 12, opacity: 0, duration: 0.75, ease: 'power3.out' }, 3.32)
-    .to([mediaSwitcher, scrollCue], {
-      opacity: 1,
-      y: 0,
-      duration: 0.7,
-      stagger: 0.08,
-      ease: 'power2.out',
-      onComplete: () => {
-        if (mediaSwitcher) mediaSwitcher.style.pointerEvents = 'auto';
-        if (scrollCue) scrollCue.style.pointerEvents = 'auto';
-      },
-    }, 3.35);
+  const dismissPreloader = () => {
+    if (finished) return;
+    finished = true;
+
+    if (preloaderBar && !prefersReducedMotion) {
+      gsap.to(preloaderBar, {
+        scaleX: 1,
+        duration: 0.55,
+        ease: 'power2.out',
+        onComplete: () => {
+          preloader.classList.add('is-hidden');
+          window.setTimeout(() => {
+            preloader.style.display = 'none';
+          }, 720);
+          runHeroEntrance();
+        },
+      });
+    } else {
+      preloader.classList.add('is-hidden');
+      preloader.style.display = 'none';
+      runHeroEntrance();
+    }
+  };
+
+  if (firstHeroImg && firstHeroImg.complete) {
+    window.setTimeout(dismissPreloader, 120);
+  } else {
+    firstHeroImg?.addEventListener('load', dismissPreloader, { once: true });
+    window.setTimeout(dismissPreloader, 800);
+  }
 }
 
-startHeroReveal();
+startPreloaderToHero();
+
+// 6b. What We Do Full-Bleed Stage Crossfade Switcher
+const wwdSlides = Array.from(document.querySelectorAll('#wwd-bg-container .db-wwd-slide'));
+const wwdTicks = Array.from(document.querySelectorAll('#wwd-switcher .db-tick-btn'));
+const wwdCards = Array.from(document.querySelectorAll('#what-we-do .db-wwd-item[data-wwd-target]'));
+
+function setWwdSlide(index) {
+  if (wwdSlides.length === 0) return;
+  const target = ((index % wwdSlides.length) + wwdSlides.length) % wwdSlides.length;
+  wwdSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === target));
+  wwdTicks.forEach((btn, i) => {
+    const active = i === target;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+wwdTicks.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const idx = Number(btn.getAttribute('data-wwd-index'));
+    if (!Number.isNaN(idx)) setWwdSlide(idx);
+  });
+});
+
+wwdCards.forEach((card) => {
+  card.addEventListener('pointerenter', () => {
+    const idx = Number(card.getAttribute('data-wwd-target'));
+    if (!Number.isNaN(idx)) setWwdSlide(idx);
+  });
+});
 
 // 7. Progressive Studio Heading Line Reveal & Section Typography Reveals
 if (!prefersReducedMotion) {
@@ -663,7 +723,7 @@ if (!prefersReducedMotion) {
   }
 
   document
-    .querySelectorAll('.db-editorial-section, .db-exhibition-fullscreen, .db-gallery-section, .db-packages-section, .db-inquiry-sticky')
+    .querySelectorAll('.db-home-section, .db-editorial-section, .db-exhibition-fullscreen, .db-gallery-section, .db-packages-section, .db-inquiry-sticky')
     .forEach((sec) => {
       const els = sec.querySelectorAll('.db-sec-reveal');
       if (els.length === 0) return;
@@ -699,7 +759,43 @@ if (!prefersReducedMotion) {
       .to(inquiryDim, { opacity: 1, ease: 'none' }, 0);
   }
 
+  // Continuous scroll-linked atmospheric glide across full-bleed stages
+  document.querySelectorAll('.db-stage-section:not(.db-inquiry-sticky)').forEach((sec) => {
+    const bg = sec.querySelector('.db-stage-bg');
+    if (!bg) return;
+    gsap.fromTo(
+      bg,
+      { yPercent: -5 },
+      {
+        yPercent: 5,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sec,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.7,
+        },
+      },
+    );
+  });
+
   ScrollTrigger.refresh();
+
+  // Subtle 3D perspective tilt on architectural frames
+  const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  if (!isTouch) {
+    document.querySelectorAll('.db-3d-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `translate3d(0, -6px, 18px) rotateX(${(-ny * 4).toFixed(2)}deg) rotateY(${(nx * 4.5).toFixed(2)}deg)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
 }
 
 // 9. Footer Support Email Click-to-Copy

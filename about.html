@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>About Studio | Diametric Builds</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header id="topbar" class="db-topbar is-light-surface">
+      <a href="/" class="db-brand">
+        <img src="/images/diametric-logo.png" alt="" class="db-logo-mark" />
+        <span>DIAMETRIC BUILDS</span>
+      </a>
+      <div class="db-nav-wrap">
+        <nav class="db-nav" aria-label="Primary Navigation">
+          <a href="/projects.html">PROJECTS</a>
+          <a href="/about.html">ABOUT</a>
+          <a href="/interiors.html">INTERIORS</a>
+          <a href="/packages.html">PACKAGES</a>
+          <a href="/contact.html">CONTACT</a>
+        </nav>
+        <button id="menu-toggle" type="button" class="db-menu-toggle" aria-label="Open Studio Navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div id="nav-drawer" class="db-drawer" role="dialog" aria-modal="true" aria-label="Studio Navigation" hidden>
+      <button id="drawer-close" type="button" class="db-drawer-close">CLOSE</button>
+      <nav class="db-drawer-links">
+        <a href="/">Home</a>
+        <a href="/projects.html">Selected Projects</a>
+        <a href="/gallery.html">Studio Gallery</a>
+        <a href="/about.html">About Studio</a>
+        <a href="/interiors.html">Interiors</a>
+        <a href="/packages.html">Turnkey Packages</a>
+        <a href="/contact.html">Contact Us</a>
+      </nav>
+    </div>
+
+    <main>
+      <section id="studio" class="db-editorial-section db-surface-limestone-studio db-subpage-pad">
+        <div class="db-phil-wrap">
+          <header class="db-phil-header">
+            <div class="db-section-kicker"><span class="db-kicker-wine">ABOUT</span> / STUDIO &amp; PHILOSOPHY</div>
+            <h1 id="studio-heading" class="db-studio-heading db-phil-title" aria-label="Beyond Plans and Elevations">
+              <span class="db-studio-line"><span class="db-studio-word-1">BEYOND PLANS</span></span>
+              <span class="db-studio-line"><span class="db-studio-word-2">&amp; ELEVATIONS</span></span>
+            </h1>
+            <div id="studio-hairline" class="db-studio-hairline"></div>
+            <p class="db-phil-intro">
+              Diametric Builds breaks traditional architecture and reinvents design from concept to 1:1 on-site
+              execution &mdash; bringing licensing, architecture, interiors, and construction under one roof.
+              Designing in Rhino and Grasshopper with modern construction techniques, the studio creates buildings
+              that are coherent, undiluted, and enduring.
+            </p>
+          </header>
+
+          <figure class="db-phil-hero-media">
+            <img src="/images/projects/about-1.png" alt="Diametric Builds A-08 architectural residence elevation" />
+          </figure>
+
+          <div class="db-phil-story-band">
+            <blockquote class="db-founder-quote db-phil-quote">
+              &ldquo;The real architecture is defined through the structural form, it&rsquo;s time to look beyond the
+              plans and elevation and should be focused more towards user centric experience.&rdquo;
+              <footer>&mdash; Ar. Gagan Virdi, Founder</footer>
+            </blockquote>
+
+            <div class="db-phil-support-pair">
+              <figure class="db-phil-subframe db-phil-subframe-a">
+                <img src="/images/projects/about-2.jpg" alt="Diametric Builds Vaibhav Tomar residence interior craftsmanship" loading="lazy" />
+              </figure>
+              <figure class="db-phil-subframe db-phil-subframe-b">
+                <img src="/images/projects/about-3.jpg" alt="Diametric Builds Vansikha Hotel architectural facade" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+
+          <div class="db-phil-footer-strip">
+            <div class="db-studio-metrics db-phil-metrics">
+              <div class="db-metric-cell">
+                <span class="db-metric-val">38+</span>
+                <span class="db-metric-lbl">Projects</span>
+              </div>
+              <div class="db-metric-cell">
+                <span class="db-metric-val">40+</span>
+                <span class="db-metric-lbl">Years Team Experience</span>
+              </div>
+              <div class="db-metric-cell">
+                <span class="db-metric-val">1,506,830+</span>
+                <span class="db-metric-lbl">Sq.Ft Area Covered</span>
+              </div>
+            </div>
+
+            <div class="db-awards-table db-phil-awards">
+              <div class="db-award-row"><span>2023</span><span>Future Award &mdash; Construction + Design</span></div>
+              <div class="db-award-row"><span>2023</span><span>Best Residential Design (&lt; 250 sq m)</span></div>
+              <div class="db-award-row"><span>2021</span><span>Best Housing Construction Award</span></div>
+              <div class="db-award-row"><span>2019</span><span>Best Housing Design Award</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
