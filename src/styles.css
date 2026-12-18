@@ -3453,3 +3453,14 @@ body {
     flex: 0 0 180px;
   }
 }
+
+.db-pos-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%);
+  z-index: 5;
+  width: calc(100% - 44px);
+  max-width: 960px;
+  text-align: center;
+}
