@@ -146,7 +146,7 @@ if (mediaSwitcher) {
 setActiveSlide(0);
 startAutoCycle();
 
-// 3. Authentic 11-Project Portfolio Grid, Filter Bar & Split-Screen Viewer
+// 3. Authentic Project Portfolio Grid, Filter Bar & Split-Screen Viewer
 const PROJECTS = [
   {
     id: 'royal-homes',
@@ -204,11 +204,19 @@ const PROJECTS = [
     cat: 'commercial',
     loc: 'ghaziabad',
     scope: 'exterior',
-    desc: 'Contemporary hospitality facade and vertical commercial elevation engineered in Raj Nagar Extension.',
+    desc: 'Contemporary hospitality facade and vertical commercial elevation engineered in Raj Nagar Extension. Aerial site footage tracks the structure and facade works now under construction.',
+    video: {
+      src: '/videos/projects/hotel-site-progress.mp4',
+      poster: '/images/projects/hotel-site-poster.jpg',
+    },
     images: [
       '/images/projects/vansikha-1.jpg',
       '/images/projects/vansikha-2.jpg',
       '/images/projects/vansikha-3.jpg',
+      '/images/projects/hotel-site-1.jpg',
+      '/images/projects/hotel-site-2.jpg',
+      '/images/projects/hotel-site-3.jpg',
+      '/images/projects/hotel-site-4.jpg',
     ],
   },
   {
@@ -301,6 +309,7 @@ const projScopeFilter = document.getElementById('proj-scope-filter');
 
 const splitOverlay = document.getElementById('proj-split-overlay');
 const splitMainImg = document.getElementById('split-main-img');
+const splitMainVideo = document.getElementById('split-main-video');
 const splitProjCounter = document.getElementById('split-proj-counter');
 const splitProjMeta = document.getElementById('split-proj-meta');
 const splitProjTitle = document.getElementById('split-proj-title');
@@ -318,13 +327,43 @@ let activeProjIdx = 0;
 let activeImgIdx = 0;
 let lastGridTrigger = null;
 
+function projMedia(proj) {
+  const media = proj.images.map((src) => ({ type: 'image', src }));
+  if (proj.video) media.unshift({ type: 'video', src: proj.video.src, poster: proj.video.poster });
+  return media;
+}
+
+function mediaCountLabel(proj) {
+  const n = proj.images.length;
+  const photos = `${n} ${n === 1 ? 'Photograph' : 'Photographs'}`;
+  return proj.video ? `Site Film + ${photos}` : photos;
+}
+
 function setSplitImage(imgIdx) {
   const proj = PROJECTS[activeProjIdx];
   if (!proj || !splitMainImg) return;
-  const total = proj.images.length;
+  const media = projMedia(proj);
+  const total = media.length;
   activeImgIdx = ((imgIdx % total) + total) % total;
-  splitMainImg.src = proj.images[activeImgIdx];
-  splitMainImg.alt = `${proj.title} — Photograph ${activeImgIdx + 1}`;
+  const item = media[activeImgIdx];
+  if (item.type === 'video' && splitMainVideo) {
+    splitMainImg.hidden = true;
+    splitMainVideo.hidden = false;
+    if (splitMainVideo.getAttribute('src') !== item.src) {
+      splitMainVideo.poster = item.poster || '';
+      splitMainVideo.src = item.src;
+    }
+    splitMainVideo.setAttribute('aria-label', `${proj.title} — Site film`);
+    if (!prefersReducedMotion) splitMainVideo.play().catch(() => {});
+  } else {
+    if (splitMainVideo) {
+      splitMainVideo.pause();
+      splitMainVideo.hidden = true;
+    }
+    splitMainImg.hidden = false;
+    splitMainImg.src = item.src;
+    splitMainImg.alt = `${proj.title} — Photograph ${activeImgIdx + 1}`;
+  }
   if (splitImgCounter) {
     splitImgCounter.textContent = `${String(activeImgIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
   }
@@ -347,12 +386,12 @@ function renderSplitProject(projIdx) {
   if (splitProjDesc) splitProjDesc.textContent = proj.desc;
 
   if (splitThumbList) {
-    splitThumbList.innerHTML = proj.images
+    splitThumbList.innerHTML = projMedia(proj)
       .map(
-        (src, i) => `
-          <button type="button" class="db-proj-thumb-btn ${i === 0 ? 'is-active' : ''}" data-thumb-idx="${i}">
-            <img src="${src}" alt="${proj.title} — View ${i + 1}" loading="lazy" />
-            <span>View ${String(i + 1).padStart(2, '0')}</span>
+        (item, i) => `
+          <button type="button" class="db-proj-thumb-btn ${i === 0 ? 'is-active' : ''} ${item.type === 'video' ? 'is-film' : ''}" data-thumb-idx="${i}">
+            <img src="${item.type === 'video' ? item.poster : item.src}" alt="${proj.title} — ${item.type === 'video' ? 'Site film' : `View ${i + 1}`}" loading="lazy" />
+            <span>${item.type === 'video' ? 'Site Film' : `View ${String(i + 1).padStart(2, '0')}`}</span>
           </button>
         `,
       )
@@ -382,6 +421,7 @@ function openSplitProject(projIdx, triggerEl) {
 function closeSplitProject() {
   if (!splitOverlay || splitOverlay.hidden) return;
   splitOverlay.classList.remove('is-open');
+  splitMainVideo?.pause();
   const finish = () => {
     splitOverlay.hidden = true;
     lastGridTrigger?.focus?.();
@@ -408,7 +448,7 @@ function renderProjectsGrid() {
   if (projVisibleCount) projVisibleCount.textContent = String(filtered.length);
 
   if (filtered.length === 0) {
-    projGrid.innerHTML = '<p class="db-proj-empty">No projects match the selected filters. Reset filters to view all 11 works.</p>';
+    projGrid.innerHTML = `<p class="db-proj-empty">No projects match the selected filters. Reset filters to view all ${PROJECTS.length} works.</p>`;
     return;
   }
 
@@ -416,14 +456,18 @@ function renderProjectsGrid() {
     .map(
       ({ proj, idx }) => `
         <article class="db-proj-card" tabindex="0" role="button" data-proj-idx="${idx}" aria-label="Explore ${proj.title}">
-          <img src="${proj.images[0]}" alt="${proj.title}" loading="${idx < 4 ? 'eager' : 'lazy'}" />
+          ${
+            proj.video
+              ? `<video class="db-proj-card-video" src="${proj.video.src}" poster="${proj.video.poster}" muted loop playsinline preload="metadata" ${prefersReducedMotion ? '' : 'autoplay'} aria-label="${proj.title} site film"></video>`
+              : `<img src="${proj.images[0]}" alt="${proj.title}" loading="${idx < 4 ? 'eager' : 'lazy'}" />`
+          }
           <div class="db-proj-card-scrim" aria-hidden="true"></div>
           <div class="db-proj-card-overlay">
             <h2 class="db-proj-card-title">${proj.title}</h2>
             <p class="db-proj-card-meta">${proj.meta}</p>
             <div class="db-proj-card-hover-reveal">
               <span class="db-proj-card-btn">Explore Project</span>
-              <span class="db-proj-card-count">${proj.images.length} ${proj.images.length === 1 ? 'Photograph' : 'Photographs'}</span>
+              <span class="db-proj-card-count">${mediaCountLabel(proj)}</span>
             </div>
           </div>
         </article>
@@ -485,6 +529,7 @@ const GALLERY_ITEMS = [
   { src: '/images/projects/a08-1.png', cat: 'architecture', layout: 'is-full', caption: 'A - 08 · Horizontal Slab Study' },
   { src: '/images/gallery/interior-01.jpg', cat: 'interiors', layout: 'is-tall', caption: '' },
   { src: '/images/projects/vansikha-1.jpg', cat: 'architecture', layout: 'is-wide', caption: 'Vansikha Hotel · Raj Nagar Ext.' },
+  { video: '/videos/projects/hotel-site-progress.mp4', poster: '/images/projects/hotel-site-poster.jpg', cat: 'architecture', layout: 'is-full', caption: 'Vansikha Hotel · Site Film' },
   { src: '/images/gallery/interior-04.jpg', cat: 'interiors', layout: 'is-half', caption: '' },
   { src: '/images/projects/royal-homes-4.png', cat: 'details', layout: 'is-half', caption: 'Facade Rhythm · Row Housing' },
   { src: '/images/projects/vaibhav-tomar-3.jpg', cat: 'interiors', layout: 'is-wide', caption: 'Island Kitchen Articulation' },
@@ -507,7 +552,11 @@ function renderGallery(filter = 'all') {
       (it) => `
         <figure class="db-gal-item ${it.layout}">
           <div class="db-gal-frame">
-            <img src="${it.src}" alt="${it.caption || 'Diametric Builds exhibition photograph'}" loading="lazy" />
+            ${
+              it.video
+                ? `<video class="db-gal-video" src="${it.video}" poster="${it.poster}" muted loop playsinline preload="metadata" ${prefersReducedMotion ? 'controls' : 'autoplay'} aria-label="${it.caption}"></video>`
+                : `<img src="${it.src}" alt="${it.caption || 'Diametric Builds exhibition photograph'}" loading="lazy" />`
+            }
           </div>
           ${it.caption ? `<figcaption class="db-gal-cap">${it.caption}</figcaption>` : ''}
         </figure>
@@ -744,7 +793,7 @@ if (!prefersReducedMotion) {
   // 8. Scroll-Driven CTA Shrink & Dim as Frosted Glass Footer Slides Over
   const inquiryInner = document.getElementById('inquiry-inner');
   const inquiryDim = document.getElementById('inquiry-dim');
-  const footerGlass = document.querySelector('.db-footer-glass');
+  const footerGlass = document.querySelector('.db-footer-glass, .db-foot-b');
   if (inquiryInner && inquiryDim && footerGlass) {
     gsap
       .timeline({

@@ -1,0 +1,44 @@
+# Diametric Builds - static site (Vite build)
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Always use HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Old WordPress pages -> new pages (permanent)
+RewriteRule ^(about-us|team)/?$ /about [NC,L,R=301]
+RewriteRule ^(contact-us|thanku)/?$ /contact [NC,L,R=301]
+RewriteRule ^our-gallery/?$ /gallery [NC,L,R=301]
+RewriteRule ^(home|services|blog|single-page-blog|hello)/?$ / [NC,L,R=301]
+RewriteRule ^(feed|comments/feed|category/.*|author/.*|tag/.*)/?$ / [NC,L,R=301]
+
+# Clean URLs: /about serves about.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# Old WordPress links (add more once we check the old site's pages)
+RewriteRule ^wp-admin(/.*)?$ / [L,R=301]
+RewriteRule ^wp-login\.php$ / [L,R=301]
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/webp "access plus 1 month"
+</IfModule>
+
+ErrorDocument 404 /index.html

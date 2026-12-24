@@ -12,6 +12,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/footer.css" />
   </head>
 
   <body>
@@ -63,6 +64,7 @@
         <a href="/interiors.html">Interiors</a>
         <a href="/packages.html">Packages</a>
         <a href="/contact.html">Contact</a>
+        <a href="/faq.html">FAQ</a>
       </nav>
     </div>
 
@@ -325,62 +327,53 @@
           <div id="inquiry-dim" class="db-inquiry-dim" aria-hidden="true"></div>
         </section>
 
-        <footer class="db-footer-glass">
-          <div class="db-footer-top">
-            <div class="db-footer-brand-block">
-              <div class="db-footer-wordmark">DIAMETRIC BUILDS</div>
-              <p class="db-footer-address">
-                TS-1801, Floor 17, Galaxy Blue Sapphire Plaza<br />
-                Greater Noida West, Uttar Pradesh 201309 &middot; +91-9266822566
-              </p>
-            </div>
-
-            <div class="db-footer-cols">
-              <nav class="db-footer-col" aria-label="Studio Links">
-                <div class="db-footer-col-title">STUDIO</div>
-                <a href="/">Home</a>
-                <a href="/projects.html">Projects</a>
-                <a href="/gallery.html">Gallery</a>
-                <a href="/about.html">About</a>
-                <a href="/interiors.html">Interiors</a>
-                <a href="/packages.html">Packages</a>
-                <a href="/contact.html">Contact</a>
-              </nav>
-              <div class="db-footer-col">
-                <div class="db-footer-col-title">CONNECT</div>
-                <a href="https://www.instagram.com/diametricbuilds/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                <a href="https://www.linkedin.com/company/diametric-builds/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://www.youtube.com/@diametricbuilds" target="_blank" rel="noopener noreferrer">YouTube</a>
-              </div>
+        <footer class="db-foot db-foot-b" aria-label="Site footer">
+          <div class="db-foot-b-top">
+            <nav class="db-foot-b-nav db-foot-mono" aria-label="Footer pages">
+              <a href="/projects.html">PROJECTS</a><a href="/interiors.html">INTERIORS</a><a href="/about.html">ABOUT</a><a href="/packages.html">PACKAGES</a><a href="/contact.html">CONTACT</a><a href="/faq.html">FAQ</a>
+            </nav>
+            <div class="db-foot-b-clock">
+              <div class="db-foot-lab">Studio time &middot; Greater Noida</div>
+              <div class="db-foot-b-time"><span id="db-foot-time" style="font-size:inherit;color:inherit">--:--</span> <span>IST</span></div>
             </div>
           </div>
-
-          <div class="db-footer-bottom">
-            <div class="db-footer-legal">
-              <span>&copy; 2026 DIAMETRIC BUILDS PVT. LTD.</span>
-              <span>100% INNOVATIVE &middot; TRANSPARENCY &middot; ASSURANCE &middot; COMMITMENT</span>
-            </div>
-
-            <div class="db-footer-support">
-              <span class="db-footer-support-label">DIRECT STUDIO &amp; PROJECT INQUIRIES</span>
-              <div class="db-footer-email-row">
-                <a href="mailto:support@diametricbuilds.com" class="db-footer-email">support@diametricbuilds.com</a>
-                <button
-                  type="button"
-                  id="copy-email-btn"
-                  class="db-copy-email-btn"
-                  data-email="support@diametricbuilds.com"
-                  aria-label="Copy support email address"
-                >
-                  COPY
-                </button>
+          <svg class="db-foot-b-sky" aria-hidden="true" viewBox="0 0 1280 120">
+            <path pathLength="1" d="M0 118H1280"></path>
+            <path pathLength="1" d="M40 118V60H150V40H230V118M250 118V70H330V30H420V118M440 118V50Q520 20 600 50V118M620 118V80H700V36H760V118M780 118V64H880V118M900 118V44H1000V20H1040V118M1060 118V72H1160V52H1240V118"></path>
+            <path pathLength="1" d="M60 60V118M110 60V118M270 70V118M300 70V118M470 50V118M560 50V118M640 80V118M800 64V118M840 64V118M920 44V118M960 44V118M1080 72V118M1120 72V118" style="stroke-opacity:.35"></path>
+          </svg>
+          <svg class="db-foot-b-word" role="img" aria-label="Diametric Builds" viewBox="0 0 1280 176"><text x="0" y="166" textLength="1280" lengthAdjust="spacing">DIAMETRIC</text></svg>
+          <div class="db-foot-b-builds db-foot-mono">BUILDS</div>
+          <div class="db-foot-b-info">
+            <address class="db-foot-b-addr">
+              <svg class="db-ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21Q5 14 5 9.5Q5 3 12 3Q19 3 19 9.5Q19 14 12 21Z"></path><circle cx="12" cy="9.5" r="2.6"></circle></svg>
+              <span>TS-1801, Floor 17, Galaxy Blue Sapphire Plaza<br />Greater Noida West, Uttar Pradesh 201309</span>
+            </address>
+            <div class="db-foot-b-row">
+              <div class="db-foot-ct">
+                <button class="db-foot-cti" type="button" data-foot-reveal aria-controls="db-foot-phone" aria-expanded="false" aria-label="Show phone number"><svg class="db-ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 3.5H9.5L11 8L8.8 9.4Q10.2 12.6 14.6 15.2L16 13L20.5 14.5V17.5Q20.5 20.5 17.5 20.5Q10.5 20 6.5 15.5Q3.5 11.5 3.5 6.5Q3.5 3.5 6.5 3.5Z"></path></svg></button>
+                <a id="db-foot-phone" class="db-foot-ctv" href="tel:+919266822566">+91 92668 22566</a>
               </div>
+              <div class="db-foot-ct">
+                <button class="db-foot-cti" type="button" data-foot-reveal aria-controls="db-foot-mail" aria-expanded="false" aria-label="Show email address"><svg class="db-ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"></rect><path d="M3.5 6.5L12 13L20.5 6.5"></path></svg></button>
+                <a id="db-foot-mail" class="db-foot-ctv" href="mailto:support@diametricbuilds.com">support@diametricbuilds.com</a>
+              </div>
+              <nav class="db-foot-soc" aria-label="Social">
+                <a href="https://www.instagram.com/diametricbuilds/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="db-ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" r=".6" style="fill:currentColor"></circle></svg></a>
+                <a href="https://www.linkedin.com/company/diametric-builds/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="db-ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"></rect><path d="M8 10.5V17M8 7.2V7.4M11.5 17V10.5M11.5 13.2Q11.5 10.5 14 10.5Q16.5 10.5 16.5 13.2V17"></path></svg></a>
+                <a href="https://www.youtube.com/@diametricbuilds" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="db-ic" aria-hidden="true" viewBox="0 0 24 24" style="width:24px;height:24px"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.3V14.7L14.6 12Z" style="fill:currentColor"></path></svg></a>
+              </nav>
             </div>
+          </div>
+          <div class="db-foot-b-legal db-foot-mono">
+            <span>&copy; 2026 DIAMETRIC BUILDS &middot; ARCHITECTURE | DESIGN | CONSTRUCTION</span>
+            <nav aria-label="Legal"><a href="/privacy-policy.html">PRIVACY</a><a href="/terms-and-conditions.html">TERMS</a><a href="/disclaimer.html">DISCLAIMER</a></nav>
           </div>
         </footer>
       </div>
     </main>
 
     <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/footer.js"></script>
   </body>
 </html>

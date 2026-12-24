@@ -1,0 +1,54 @@
+# Builds the site and uploads it to Hostinger every time main is pushed.
+# Needs three repository secrets (GitHub > Settings > Secrets and variables > Actions):
+#   FTP_SERVER    e.g. ftp.diametricbuilds.com (hPanel > Files > FTP Accounts)
+#   FTP_USERNAME  the FTP user shown there
+#   FTP_PASSWORD  that FTP user's password
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Until the three FTP secrets are added, the site is still built (to catch errors) but nothing is uploaded.
+      - name: Check Hostinger details are set
+        id: ftp
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -n "$FTP_SERVER" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "FTP secrets not set yet - skipping upload"; fi
+
+      - name: Upload to public_html
+        if: steps.ftp.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ./public_html/
+          # Only files this workflow uploaded are ever removed, so
+          # developerprojects/, .private/ and anything else already on the server stay put.
+          dangerous-clean-slate: false

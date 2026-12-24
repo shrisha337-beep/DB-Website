@@ -3108,7 +3108,8 @@ body {
   border: 1px solid rgba(212, 191, 166, 0.12);
 }
 
-.db-proj-card img {
+.db-proj-card img,
+.db-proj-card-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -3194,7 +3195,9 @@ body {
 }
 
 .db-proj-card:hover img,
-.db-proj-card:focus-visible img {
+.db-proj-card:focus-visible img,
+.db-proj-card:hover .db-proj-card-video,
+.db-proj-card:focus-visible .db-proj-card-video {
   transform: scale(1.045);
   filter: contrast(1.05) saturate(0.84) brightness(0.76);
 }
@@ -3463,4 +3466,80 @@ body {
   width: calc(100% - 44px);
   max-width: 960px;
   text-align: center;
+}
+
+/* Project site film (video in card + split viewer) */
+.db-proj-split-video[hidden],
+.db-proj-split-img[hidden] {
+  display: none;
+}
+
+.db-proj-thumb-btn.is-film {
+  position: relative;
+}
+
+.db-proj-thumb-btn.is-film::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 0;
+  height: 0;
+  border-left: 11px solid rgba(255, 255, 255, 0.9);
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+
+/* Gallery site film */
+.db-gal-item .db-gal-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  background: #101419;
+}
+
+
+/* =====================================================================
+   RESPONSIVE PASS — phones & tablets (Dec 2026)
+   ===================================================================== */
+@media (max-width: 960px) {
+  /* single-column grids must never grow wider than the screen */
+  .db-home-about-grid,
+  .db-wwd-layout,
+  .db-why-layout,
+  .db-stage-split-layout,
+  .db-contact-page-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .db-stage-lead, .db-stage-ledger, .db-why-row > div { min-width: 0; }
+}
+@media (max-width: 560px) {
+  .db-sec-title-editorial { font-size: clamp(32px, 10vw, 46px); line-height: 1; }
+  .db-why-row { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 18px 18px; }
+}
+/* contact page: the static form must sit in the flow (the floating bar's mobile offset was pulling it over the email) */
+.db-enquiry-static { bottom: auto; top: auto; left: auto; right: auto; }
+@media (max-width: 560px) {
+  .db-contact-mail { font-size: clamp(22px, 6.6vw, 28px); overflow-wrap: anywhere; }
+  .db-enquiry-static input, .db-enquiry-static button { flex: 1 1 100%; }
+}
+/* project viewer: the film's natural width was stretching the viewer past the screen */
+.db-proj-split-overlay { grid-template-columns: minmax(0, 1fr) 340px; }
+.db-proj-split-main > img,
+.db-proj-split-main > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 960px) {
+  .db-proj-split-overlay { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .db-proj-split-rail { height: auto; }
+  .db-proj-thumb-list { flex: none; padding: 12px 16px 18px; }
+  .db-proj-thumb-btn { flex: 0 0 150px; }
+}
+@media (max-width: 560px) {
+  .db-proj-split-topbar { top: 18px; left: 18px; right: 18px; }
+  .db-proj-split-caption { left: 20px; right: 20px; bottom: 22px; }
+  .db-proj-split-title { font-size: clamp(30px, 9vw, 40px); }
+  .db-proj-split-desc { font-size: 13px; }
 }
