@@ -13,9 +13,11 @@
     />
     <link rel="stylesheet" href="/src/styles.css" />
     <link rel="stylesheet" href="/src/footer.css" />
+    <link rel="stylesheet" href="/src/home.css" />
+    <script>(function(){try{var t=localStorage.getItem('db-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script>
   </head>
 
-  <body>
+  <body class="db-home">
     <!-- Short Sophisticated Architectural Preloader -->
     <div id="preloader" class="db-preloader" aria-hidden="true">
       <div class="db-preloader-inner">
@@ -41,6 +43,11 @@
           <a href="/packages.html">PACKAGES</a>
           <a href="/contact.html">CONTACT</a>
         </nav>
+        <button id="theme-toggle" type="button" class="db-theme-toggle" aria-label="Switch to the light theme">
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+          <span>Light</span>
+        </button>
         <button
           id="menu-toggle"
           type="button"
@@ -123,209 +130,126 @@
         </a>
       </section>
 
-      <!-- 2. ABOUT THE STUDIO (Full-Bleed Photographic Stage + Smoked-Slate Frosted Glass) -->
-      <section id="studio" class="db-home-section db-stage-section">
-        <div class="db-stage-bg" aria-hidden="true">
-          <img
-            src="/images/home/home-1.jpg"
-            alt="Curved travertine and timber architectural pavilion over reflecting pool"
-            class="db-stage-img is-active"
-            loading="lazy"
-          />
-        </div>
-        <div class="db-stage-scrim" aria-hidden="true"></div>
-
-        <div class="db-home-wrap db-stage-content">
-          <div class="db-home-about-grid db-stage-about-grid">
-            <div class="db-home-about-text">
-              <div class="db-section-kicker db-kicker-champagne db-sec-reveal"><span class="db-kicker-gold">01</span> / ABOUT THE STUDIO</div>
-              <h2 id="studio-heading" class="db-studio-heading db-home-title db-stage-title" aria-label="Beyond Plans and Elevations">
-                <span class="db-studio-line"><span class="db-studio-word-1">BEYOND PLANS</span></span>
-                <span class="db-studio-line"><span class="db-studio-word-2">&amp; ELEVATIONS</span></span>
-              </h2>
-              <div id="studio-hairline" class="db-studio-hairline db-hairline-champagne"></div>
-              <a href="/about.html" class="db-editorial-link-light db-sec-reveal">Explore Studio &amp; History &rarr;</a>
+      <!-- 2. THE STUDIO · travertine background, arch windows in golden proportion -->
+      <section id="studio" class="hp-sec hp-studio" aria-labelledby="hp-studio-title">
+        <svg class="hp-bgl hp-grain hp-only-dark" aria-hidden="true"><filter id="hp-trav-d"><feTurbulence type="fractalNoise" baseFrequency=".004 .07" numOctaves="5" seed="11"></feTurbulence><feColorMatrix values="0 0 0 0 .62  0 0 0 0 .5  0 0 0 0 .36  0 0 0 .8 -.38"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#hp-trav-d)"></rect></svg>
+        <svg class="hp-bgl hp-grain hp-only-light" aria-hidden="true"><filter id="hp-trav-l"><feTurbulence type="fractalNoise" baseFrequency=".004 .07" numOctaves="5" seed="11"></feTurbulence><feColorMatrix values="0 0 0 0 .6  0 0 0 0 .5  0 0 0 0 .38  0 0 0 1.3 -.5"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#hp-trav-l)"></rect></svg>
+        <div class="hp-watermark" aria-hidden="true">1.618</div>
+        <div class="hp-wrap hp-split">
+          <div>
+            <div class="hp-cap hp-rv" style="margin-bottom:34px">01 / The studio</div>
+            <h2 id="hp-studio-title" class="hp-h2 hp-rv">Beyond plans<br /><em>&amp; elevations</em></h2>
+            <p class="hp-body hp-rv" style="margin-top:34px;max-width:520px">Diametric Builds breaks traditional architecture and reinvents design from concept to 1:1 on-site execution &mdash; bringing licensing, architecture, interiors, and construction under one roof.</p>
+            <blockquote class="hp-quote hp-rv">
+              <p>&ldquo;The real architecture is defined through the structural form, it&rsquo;s time to look beyond the plans and elevation and should be focused more towards user centric experience.&rdquo;</p>
+              <footer>&mdash; Ar. Gagan Virdi, Founder</footer>
+            </blockquote>
+            <div class="hp-stats hp-rv">
+              <div><b>38+</b><span>Projects</span></div>
+              <div><b>40+</b><span>Years team experience</span></div>
+              <div><b>1,506,830+</b><span>Sq. ft. area covered</span></div>
             </div>
-
-            <div class="db-glass-panel db-stage-glass-card db-3d-card db-sec-reveal">
-              <p class="db-stage-body">
-                Diametric Builds breaks traditional architecture and reinvents design from concept to 1:1 on-site
-                execution &mdash; bringing licensing, architecture, interiors, and construction under one roof.
-              </p>
-              <blockquote class="db-stage-quote">
-                &ldquo;The real architecture is defined through the structural form, it&rsquo;s time to look beyond the
-                plans and elevation and should be focused more towards user centric experience.&rdquo;
-                <footer>&mdash; Ar. Gagan Virdi, Founder</footer>
-              </blockquote>
-            </div>
+            <a href="/about.html" class="hp-cap hp-link hp-rv" style="margin-top:55px">Explore studio &amp; history &rarr;</a>
+          </div>
+          <div class="hp-arches hp-rv">
+            <div class="hp-arch"><img class="hp-fill" src="/images/home/home-2.jpg" alt="Flowing white hotel facade with a curved entrance canopy" loading="lazy" style="object-position:58% 50%" /></div>
+            <div class="hp-arch-sm"><img class="hp-fill" src="/images/projects/about-2.jpg" alt="Calm bedroom interior with soft lighting" loading="lazy" /></div>
           </div>
         </div>
       </section>
 
-      <!-- 3. WHAT WE DO (Full-Bleed Crossfading Stage · home-2 & home-3 + Smoked-Slate Glass Stack) -->
-      <section id="what-we-do" class="db-home-section db-stage-section">
-        <div id="wwd-bg-container" class="db-stage-bg" aria-hidden="true">
-          <img
-            src="/images/home/home-2.jpg"
-            alt="Sculptural curved architectural facade with water cascade"
-            class="db-stage-img db-wwd-slide is-active"
-            data-wwd-slide="0"
-            loading="lazy"
-          />
-          <img
-            src="/images/home/home-3.jpg"
-            alt="Twisting waterfront tower structural morphology"
-            class="db-stage-img db-wwd-slide"
-            data-wwd-slide="1"
-            loading="lazy"
-          />
-        </div>
-        <div class="db-stage-scrim" aria-hidden="true"></div>
-
-        <div class="db-home-wrap db-stage-content">
-          <div class="db-wwd-layout db-stage-split-layout">
-            <div class="db-stage-lead">
-              <div class="db-section-kicker db-kicker-champagne db-sec-reveal"><span class="db-kicker-gold">02</span> / WHAT WE DO</div>
-              <h2 class="db-sec-title-editorial db-title-light db-sec-reveal">DISCIPLINE &amp;<br />CRAFT</h2>
-              <p class="db-stage-lead-copy db-sec-reveal">
-                Sculptural form, computational fabrication, and single-roof delivery united into one continuous architectural process.
-              </p>
-              <div id="wwd-switcher" class="db-stage-ticks db-sec-reveal" role="group" aria-label="Switch What We Do Background">
-                <button type="button" class="db-tick-btn is-active" data-wwd-index="0" aria-pressed="true">
-                  <span>01</span>
-                  <span class="db-tick-line"></span>
-                </button>
-                <button type="button" class="db-tick-btn" data-wwd-index="1" aria-pressed="false">
-                  <span>02</span>
-                  <span class="db-tick-line"></span>
-                </button>
-              </div>
-            </div>
-
-            <div class="db-wwd-glass-stack db-3d-stage">
-              <article class="db-glass-panel db-3d-card db-wwd-item db-sec-reveal" data-wwd-target="0">
-                <span class="db-wwd-num">01</span>
-                <div class="db-wwd-copy">
-                  <h3>Iconic Architecture</h3>
-                  <p>
-                    Moving away from conventional commercialization, we blend dynamism and organic spatial form to bring
-                    distinctive architectural visions to life.
-                  </p>
-                </div>
-              </article>
-
-              <article class="db-glass-panel db-3d-card db-wwd-item db-sec-reveal" data-wwd-target="1">
-                <span class="db-wwd-num">02</span>
-                <div class="db-wwd-copy">
-                  <h3>Cutting-edge Construction Technology</h3>
-                  <p>
-                    Designing in Rhino and Grasshopper alongside modern construction techniques, 3D printing, and CNC
-                    milling to realize complex structural morphologies.
-                  </p>
-                </div>
-              </article>
-
-              <article class="db-glass-panel db-3d-card db-wwd-item db-sec-reveal" data-wwd-target="0">
-                <span class="db-wwd-num">03</span>
-                <div class="db-wwd-copy">
-                  <h3>Complete Service</h3>
-                  <p>
-                    A holistic single-roof solution uniting licensing, architecture, interiors, structural engineering,
-                    and 1:1 on-site execution without coordination gaps.
-                  </p>
-                </div>
-              </article>
-            </div>
+      <!-- 3. WHAT WE DO · drawing-sheet background, cards in Fibonacci widths 5 : 3 : 2 -->
+      <section id="what-we-do" class="hp-sec hp-disc" aria-labelledby="hp-disc-title">
+        <svg class="hp-bgl hp-sheet" viewBox="0 0 1618 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M1000 0V1000 M1000 618H1618 M1236 618V1000 M1000 764H1236 M1146 618V764 M1146 708H1236" stroke-opacity=".3"></path>
+          <path d="M0 1000 A1000 1000 0 0 1 1000 0 A618 618 0 0 1 1618 618 A382 382 0 0 1 1236 1000 A236 236 0 0 1 1000 764 A146 146 0 0 1 1146 618 A90 90 0 0 1 1236 708" stroke-opacity=".45"></path>
+          <path d="M0 89H1618 M0 233H1618 M0 377H1618 M0 521H1618 M0 665H1618 M0 809H1618 M0 953H1618 M144 0V1000 M288 0V1000 M432 0V1000 M576 0V1000 M720 0V1000 M864 0V1000" stroke-opacity=".12"></path>
+        </svg>
+        <div class="hp-wrap">
+          <div class="hp-head">
+            <div><div class="hp-cap hp-rv" style="margin-bottom:21px">02 / What we do</div><h2 id="hp-disc-title" class="hp-h2 hp-rv">Discipline <em>&amp; craft</em></h2></div>
+            <p class="hp-body hp-rv">Sculptural form, computational fabrication, and single-roof delivery united into one continuous architectural process.</p>
+          </div>
+          <div class="hp-cards">
+            <article class="hp-card hp-card-photo hp-rv">
+              <img class="hp-fill" src="/images/home/home-4.jpg" alt="Stepped circular residence with planted terraces" loading="lazy" style="object-position:50% 40%" />
+              <div class="hp-bgl hp-shade"></div>
+              <div><div class="hp-num">01</div><h3>Iconic Architecture</h3><p>Moving away from conventional commercialization, we blend dynamism and organic spatial form to bring distinctive architectural visions to life.</p></div>
+            </article>
+            <article class="hp-card hp-card-plain hp-rv">
+              <div class="hp-num">02</div>
+              <div><h3>Cutting-edge Construction Technology</h3><p>Designing in Rhino and Grasshopper alongside modern construction techniques, 3D printing, and CNC milling to realize complex structural morphologies.</p></div>
+            </article>
+            <article class="hp-card hp-card-bronze hp-rv">
+              <div class="hp-num">03</div>
+              <div><h3>Complete Service</h3><p>A holistic single-roof solution uniting licensing, architecture, interiors, structural engineering, and 1:1 on-site execution without coordination gaps.</p></div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- 4. WHY CHOOSE DIAMETRIC BUILDS? (Full-Bleed Stage · home-4 + Smoked-Slate Glass Ledger) -->
-      <section id="why-choose" class="db-home-section db-stage-section">
-        <div class="db-stage-bg" aria-hidden="true">
-          <img
-            src="/images/home/home-4.jpg"
-            alt="Stepped circular architectural residence with planted terraces"
-            class="db-stage-img is-active"
-            loading="lazy"
-          />
-        </div>
-        <div class="db-stage-scrim" aria-hidden="true"></div>
-
-        <div class="db-home-wrap db-stage-content">
-          <div class="db-why-layout db-stage-split-layout">
-            <div class="db-stage-lead">
-              <div class="db-section-kicker db-kicker-champagne db-sec-reveal"><span class="db-kicker-gold">03</span> / WHY CHOOSE DIAMETRIC BUILDS?</div>
-              <h2 class="db-sec-title-editorial db-title-light db-sec-reveal">BUILT ON<br />ACCOUNTABILITY</h2>
-              <p class="db-stage-lead-copy db-sec-reveal">
-                DELHI NCR &amp; UTTAR PRADESH &mdash; Transparent procurement, verified structural execution, and zero-delay delivery.
-              </p>
-              <a href="/projects.html" class="db-editorial-link-light db-sec-reveal">View Selected Projects &rarr;</a>
-            </div>
-
-            <div class="db-why-ledger db-stage-ledger db-3d-stage">
-              <div class="db-why-row db-glass-panel db-3d-card db-sec-reveal">
-                <span class="db-why-idx">01</span>
-                <div class="db-why-content">
-                  <h3>Innovative <span class="db-why-mark">100%</span></h3>
-                  <p>Innovative design for every design challenge.</p>
-                </div>
-              </div>
-              <div class="db-why-row db-glass-panel db-3d-card db-sec-reveal">
-                <span class="db-why-idx">02</span>
-                <div class="db-why-content">
-                  <h3>Transparency <span class="db-why-mark">100%</span></h3>
-                  <p>Transparency in the price of the products used.</p>
-                </div>
-              </div>
-              <div class="db-why-row db-glass-panel db-3d-card db-sec-reveal">
-                <span class="db-why-idx">03</span>
-                <div class="db-why-content">
-                  <h3>Assurance <span class="db-why-mark">100%</span></h3>
-                  <p>Assurance for quality construction.</p>
-                </div>
-              </div>
-              <div class="db-why-row db-glass-panel db-3d-card db-sec-reveal">
-                <span class="db-why-idx">04</span>
-                <div class="db-why-content">
-                  <h3>Commitment <span class="db-why-mark">100%</span></h3>
-                  <p>Commitment &mdash; no delays.</p>
-                </div>
-              </div>
-            </div>
+      <!-- 4. SELECTED WORKS · contour background, a Fibonacci tiling 8 · 5 · 3 · 2 · 1 · 1 -->
+      <section id="selected-works" class="hp-sec hp-works" aria-labelledby="hp-works-title">
+        <svg class="hp-bgl hp-contours" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-20 300 C120 250 220 330 360 280 S560 200 680 240"></path><path d="M-20 270 C110 220 230 300 360 250 S560 170 680 210"></path><path d="M-20 240 C100 190 240 270 360 220 S560 140 680 180"></path><path d="M-20 210 C90 160 250 240 360 190 S560 110 680 150"></path><path d="M-20 180 C80 130 260 210 360 160 S560 80 680 120"></path><path d="M-20 150 C70 100 270 180 360 130 S560 50 680 90"></path><path d="M-20 120 C60 70 280 150 360 100 S560 20 680 60"></path><path d="M-20 90 C50 40 290 120 360 70 S560 -10 680 30"></path><path d="M-20 330 C130 280 210 360 360 310 S560 230 680 270"></path><path d="M-20 360 C140 310 200 390 360 340 S560 260 680 300"></path><path d="M-20 390 C150 340 190 420 360 370 S560 290 680 330"></path>
+        </svg>
+        <div class="hp-wrap">
+          <div class="hp-head">
+            <div><div class="hp-cap hp-rv" style="margin-bottom:21px">03 / Selected works</div><h2 id="hp-works-title" class="hp-h2 hp-rv">Proportion, <em>built</em></h2></div>
+            <a href="/projects.html" class="hp-cap hp-link hp-rv">All 11 projects &rarr;</a>
+          </div>
+          <div class="hp-mos hp-rv">
+            <a href="/projects.html" class="hp-tile hp-t1"><img class="hp-fill" src="/images/projects/royal-homes-1.jpg" alt="Royal Homes row housing in Greater Noida" loading="lazy" style="object-position:40% 60%" /><span class="hp-name"><small>Greater Noida &middot; Row housing</small><strong>Royal Homes</strong></span></a>
+            <a href="/projects.html" class="hp-tile hp-t2"><img class="hp-fill" src="/images/projects/vansikha-1.jpg" alt="Vansikha Hotel facade" loading="lazy" style="object-position:55% 50%" /><span class="hp-name"><strong>Vansikha Hotel</strong></span></a>
+            <a href="/projects.html" class="hp-tile hp-t3"><img class="hp-fill" src="/images/projects/ashiyana-2.jpg" alt="Aerial view of Ashiyana Villas among trees" loading="lazy" /><span class="hp-name"><strong>Ashiyana Villas</strong></span></a>
+            <a href="/projects.html" class="hp-tile hp-t4"><img class="hp-fill" src="/images/projects/gurudwara-1.jpg" alt="Gurudwara with white domes" loading="lazy" /></a>
+            <a href="/projects.html" class="hp-tile hp-t5"><img class="hp-fill" src="/images/projects/tyagi-1.jpg" alt="Tyagi Residence" loading="lazy" /></a>
+            <a href="/projects.html" class="hp-tile hp-t6" aria-label="See all projects"><span aria-hidden="true">&phi;</span></a>
+            <svg class="hp-bgl hp-spiral-svg" viewBox="0 0 13 8" preserveAspectRatio="none" aria-hidden="true"><path class="hp-spiral" d="M0 8 A8 8 0 0 1 8 0 A5 5 0 0 1 13 5 A3 3 0 0 1 10 8 A2 2 0 0 1 8 6 A1 1 0 0 1 9 5 A1 1 0 0 1 10 6" vector-effect="non-scaling-stroke"></path></svg>
           </div>
         </div>
       </section>
 
-      <!-- 5. CONTACT SECTION & 6. FROSTED FOOTER (Full-Bleed Evening Stage · home-5 + Sticky Glass Slide-Over) -->
-      <div class="db-closing-stage db-closing-stage-dark">
-        <section id="inquiry" class="db-inquiry-sticky db-stage-section">
-          <div class="db-stage-bg" aria-hidden="true">
-            <img
-              src="/images/home/home-5.jpg"
-              alt="Classical limestone estate entrance and evening fountain"
-              class="db-stage-img is-active"
-              loading="lazy"
-            />
-          </div>
-          <div class="db-stage-scrim db-stage-scrim-strong" aria-hidden="true"></div>
-
-          <div id="inquiry-inner" class="db-inquiry-inner db-stage-content">
-            <h2 class="db-sec-title db-title-light db-pos-center db-sec-reveal">
-              LET&rsquo;S BUILD<br />YOUR VISION
-            </h2>
-
-            <div class="db-home-contact-actions db-pos-bottom-left db-sec-reveal">
-              <a href="/contact.html" class="db-cta-champagne">Request Consultation &rarr;</a>
-              <a href="/packages.html" class="db-cta-rect db-cta-rect-light">Explore Turnkey Packages</a>
+      <!-- 5. WHY CHOOSE US · light through louvres, principles on golden points of a ruler -->
+      <section id="why-choose" class="hp-sec hp-why" aria-labelledby="hp-why-title">
+        <div class="hp-why-text">
+          <div class="hp-louvre" aria-hidden="true"></div>
+          <div class="hp-wrap">
+            <div class="hp-cap hp-rv" style="margin-bottom:21px">04 / Why choose Diametric Builds?</div>
+            <h2 id="hp-why-title" class="hp-h2 hp-rv">Built on <em>accountability</em></h2>
+            <p class="hp-body hp-rv">Delhi NCR &amp; Uttar Pradesh &mdash; Transparent procurement, verified structural execution, and zero-delay delivery.</p>
+            <div class="hp-ticks" aria-hidden="true"><span style="left:0"></span><span style="left:38.2%"></span><span style="left:61.8%"></span><span style="left:85.4%"></span></div>
+            <div class="hp-ruler">
+              <div class="hp-rv" style="left:0;top:21px"><div class="hp-cap">0.000</div><h3>Innovative</h3><p>Innovative design for every design challenge.</p></div>
+              <div class="hp-rv" style="left:38.2%;top:110px"><div class="hp-cap">0.382</div><h3>Transparency</h3><p>Transparency in the price of the products used.</p></div>
+              <div class="hp-rv" style="left:61.8%;top:199px"><div class="hp-cap">0.618</div><h3>Assurance</h3><p>Assurance for quality construction.</p></div>
+              <div class="hp-rv" style="left:85.4%;top:288px;width:30%"><div class="hp-cap">0.854</div><h3>Commitment</h3><p>Commitment &mdash; no delays.</p></div>
             </div>
-
-            <a href="#top" class="db-cta-rect db-cta-rect-light db-pos-bottom-right db-sec-reveal">
-              Back to Top &uarr;
-            </a>
           </div>
-          <div id="inquiry-dim" class="db-inquiry-dim" aria-hidden="true"></div>
-        </section>
+        </div>
+        <div class="hp-why-img"><img class="hp-fill" src="/images/projects/ashiyana-1.jpg" alt="Light-filled villa street at Ashiyana" loading="lazy" style="object-position:50% 68%" /></div>
+      </section>
+
+      <!-- 6. BEGIN · blurred photograph as atmosphere, warm glow at the golden point -->
+      <section id="inquiry" class="hp-sec hp-cta" aria-labelledby="hp-cta-title">
+        <img class="hp-blur" src="/images/home/home-5.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <div class="hp-bgl" style="background:var(--hp-veil)"></div>
+        <div class="hp-bgl hp-glow"></div>
+        <div class="hp-wrap hp-cta-grid">
+          <div>
+            <div class="hp-cap hp-rv" style="margin-bottom:13px">05 / Begin</div>
+            <h2 id="hp-cta-title" class="hp-h2 hp-rv">Let&rsquo;s build<br /><em>your vision</em></h2>
+            <div class="hp-btns hp-rv">
+              <a href="/contact.html" class="hp-btn hp-btn-solid">Request consultation &rarr;</a>
+              <a href="/packages.html" class="hp-btn hp-btn-line">Explore turnkey packages</a>
+            </div>
+          </div>
+          <div class="hp-golden hp-rv">
+            <img class="hp-fill" src="/images/home/home-5.jpg" alt="Classical limestone estate entrance and evening fountain" loading="lazy" style="object-position:55% 50%" />
+            <svg class="hp-bgl" viewBox="0 0 1618 1000" preserveAspectRatio="none" aria-hidden="true" style="fill:none"><path d="M0 1000 A1000 1000 0 0 1 1000 0 A618 618 0 0 1 1618 618 A382 382 0 0 1 1236 1000 A236 236 0 0 1 1000 764 A146 146 0 0 1 1146 618" stroke="#F3D3A0" stroke-opacity=".6" vector-effect="non-scaling-stroke"></path></svg>
+          </div>
+        </div>
+      </section>
 
         <footer class="db-foot db-foot-b" aria-label="Site footer">
           <div class="db-foot-b-top">
@@ -370,10 +294,10 @@
             <nav aria-label="Legal"><a href="/privacy-policy.html">PRIVACY</a><a href="/terms-and-conditions.html">TERMS</a><a href="/disclaimer.html">DISCLAIMER</a></nav>
           </div>
         </footer>
-      </div>
     </main>
 
     <script type="module" src="/src/main.js"></script>
     <script type="module" src="/src/footer.js"></script>
+    <script type="module" src="/src/home.js"></script>
   </body>
 </html>
