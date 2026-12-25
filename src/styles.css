@@ -134,7 +134,7 @@ body {
 }
 
 .db-topbar.is-light-surface .db-logo-mark {
-  filter: none;
+  filter: brightness(0) opacity(0.85);
 }
 
 .db-topbar.is-light-surface .db-menu-toggle span {

@@ -26,6 +26,7 @@
     <meta name="twitter:title" content="About Diametric Builds — Architects &amp; Builders in Greater Noida" />
     <meta name="twitter:description" content="Meet Diametric Builds: an architecture, interior design and construction studio in Greater Noida West, building hotels and homes across Noida, Ghaziabad and Delhi NCR." />
     <meta name="twitter:image" content="https://diametricbuilds.com/og/og-home.jpg" />
+    <script>(function(){try{var t=localStorage.getItem('db-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -34,9 +35,10 @@
     />
     <link rel="stylesheet" href="/src/styles.css" />
     <link rel="stylesheet" href="/src/footer.css" />
+    <link rel="stylesheet" href="/src/about.css" />
   </head>
-  <body>
-    <header id="topbar" class="db-topbar is-light-surface">
+  <body class="db-about-page">
+    <header id="topbar" class="db-topbar">
       <a href="/" class="db-brand">
         <img src="/images/diametric-logo.png" alt="" class="db-logo-mark" />
         <span>DIAMETRIC BUILDS</span>
@@ -44,11 +46,17 @@
       <div class="db-nav-wrap">
         <nav class="db-nav" aria-label="Primary Navigation">
           <a href="/projects">PROJECTS</a>
-          <a href="/about">ABOUT</a>
+          <a href="/gallery">GALLERY</a>
+          <a href="/about" aria-current="page">ABOUT</a>
           <a href="/interiors">INTERIORS</a>
           <a href="/packages">PACKAGES</a>
           <a href="/contact">CONTACT</a>
         </nav>
+        <button id="theme-toggle" type="button" class="db-theme-toggle" aria-label="Switch to the light theme">
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+          <span>Light</span>
+        </button>
         <button id="menu-toggle" type="button" class="db-menu-toggle" aria-label="Open Studio Navigation" aria-expanded="false">
           <span></span>
           <span></span>
@@ -70,70 +78,86 @@
       </nav>
     </div>
 
-    <main>
-      <section id="studio" class="db-editorial-section db-surface-limestone-studio db-subpage-pad">
-        <div class="db-phil-wrap">
-          <header class="db-phil-header">
-            <div class="db-section-kicker"><span class="db-kicker-wine">ABOUT</span> / STUDIO &amp; PHILOSOPHY</div>
-            <h1 id="studio-heading" class="db-studio-heading db-phil-title" aria-label="Beyond Plans and Elevations">
-              <span class="db-studio-line"><span class="db-studio-word-1">BEYOND PLANS</span></span>
-              <span class="db-studio-line"><span class="db-studio-word-2">&amp; ELEVATIONS</span></span>
-            </h1>
-            <div id="studio-hairline" class="db-studio-hairline"></div>
-            <p class="db-phil-intro">
-              Diametric Builds breaks traditional architecture and reinvents design from concept to 1:1 on-site
-              execution &mdash; bringing licensing, architecture, interiors, and construction under one roof.
-              Designing in Rhino and Grasshopper with modern construction techniques, the studio creates buildings
-              that are coherent, undiluted, and enduring.
-            </p>
-          </header>
+    <main class="ab-page">
+      <svg class="ab-line" aria-hidden="true">
+        <defs>
+          <radialGradient id="ab-glow"><stop offset="0" stop-color="#FFF6DC" /><stop offset=".18" stop-color="#FFD98A" stop-opacity=".85" /><stop offset=".5" stop-color="#E3A94F" stop-opacity=".28" /><stop offset="1" stop-color="#E3A94F" stop-opacity="0" /></radialGradient>
+          <clipPath id="ab-edge" clipPathUnits="objectBoundingBox"><path d="M.44 0C-.04 .3 .84 .55 .236 1L1 1L1 0Z" /></clipPath>
+        </defs>
+        <path class="ab-draw" />
+        <path class="ab-tail" />
+        <g class="ab-spark"><circle class="ab-halo" r="46" fill="url(#ab-glow)" /><circle r="13" fill="url(#ab-glow)" /><g class="ab-rays" stroke="#FFF0C8" stroke-width="1.3" stroke-linecap="round"><path d="M0 -26V26M-26 0H26" /><path d="M-10 -10L10 10M10 -10L-10 10" stroke-width=".8" /></g><circle r="3.4" fill="#FFFDF5" /></g>
+      </svg>
 
-          <figure class="db-phil-hero-media">
-            <img src="/images/projects/about-1.webp" alt="Diametric Builds A-08 architectural residence elevation" />
-          </figure>
-
-          <div class="db-phil-story-band">
-            <blockquote class="db-founder-quote db-phil-quote">
-              &ldquo;The real architecture is defined through the structural form, it&rsquo;s time to look beyond the
-              plans and elevation and should be focused more towards user centric experience.&rdquo;
-              <footer>&mdash; Ar. Gagan Virdi, Founder</footer>
-            </blockquote>
-
-            <div class="db-phil-support-pair">
-              <figure class="db-phil-subframe db-phil-subframe-a">
-                <img src="/images/projects/about-2.jpg" alt="Diametric Builds Vaibhav Tomar residence interior craftsmanship" loading="lazy" />
-              </figure>
-              <figure class="db-phil-subframe db-phil-subframe-b">
-                <img src="/images/projects/about-3.jpg" alt="Diametric Builds Vansikha Hotel architectural facade" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-
-          <div class="db-phil-footer-strip">
-            <div class="db-studio-metrics db-phil-metrics">
-              <div class="db-metric-cell">
-                <span class="db-metric-val">38+</span>
-                <span class="db-metric-lbl">Projects</span>
-              </div>
-              <div class="db-metric-cell">
-                <span class="db-metric-val">40+</span>
-                <span class="db-metric-lbl">Years Team Experience</span>
-              </div>
-              <div class="db-metric-cell">
-                <span class="db-metric-val">1,506,830+</span>
-                <span class="db-metric-lbl">Sq.Ft Area Covered</span>
-              </div>
-            </div>
-
-            <div class="db-awards-table db-phil-awards">
-              <div class="db-award-row"><span>2023</span><span>Future Award &mdash; Construction + Design</span></div>
-              <div class="db-award-row"><span>2023</span><span>Best Residential Design (&lt; 250 sq m)</span></div>
-              <div class="db-award-row"><span>2021</span><span>Best Housing Construction Award</span></div>
-              <div class="db-award-row"><span>2019</span><span>Best Housing Design Award</span></div>
-            </div>
-          </div>
+      <section class="ab-s ab-hero">
+        <div class="ab-hero-t">
+          <div class="ab-cap">About / Studio &amp; philosophy</div>
+          <h1>Beyond plans<br /><em>&amp; elevations</em></h1>
+          <p>Diametric Builds breaks traditional architecture and reinvents design from concept to 1:1 on-site execution &mdash; bringing licensing, architecture, interiors, and construction under one roof. Designing in Rhino and Grasshopper with modern construction techniques, the studio creates buildings that are coherent, undiluted, and enduring.</p>
         </div>
+        <div class="ab-hero-i"><picture><source media="(max-width: 1000px)" srcset="/images/about/hero-m.webp" /><img src="/images/about/hero.webp" width="900" height="950" alt="Waterside hotel with a sweeping curved roof and planted terraces" fetchpriority="high" /></picture></div>
       </section>
+
+      <div class="ab-thread">
+        <section class="ab-s ab-four">
+          <h2>Drawn once, <em>carried through</em></h2>
+          <div class="ab-grid">
+            <div class="ab-z ab-im">
+              <picture><source media="(max-width: 760px)" srcset="/images/about/licensing-m.webp" /><img src="/images/about/licensing.webp" width="560" height="618" alt="Aerial view of a row-housing development set in trees" loading="lazy" /></picture>
+              <h3>Licensing</h3>
+              <p>Plan approvals</p>
+            </div>
+            <div class="ab-z ab-im">
+              <picture><source media="(max-width: 760px)" srcset="/images/about/architecture-m.webp" /><img src="/images/about/architecture.webp" width="560" height="618" alt="Vansikha Hotel design with curved glass bands" loading="lazy" /></picture>
+              <h3>Architecture</h3>
+              <p>Rhino and Grasshopper</p>
+            </div>
+            <div class="ab-z ab-im">
+              <picture><source media="(max-width: 760px)" srcset="/images/about/interiors-m.webp" /><img src="/images/about/interiors.webp" width="560" height="618" alt="Bedroom with fluted panels and a grey upholstered bed" loading="lazy" /></picture>
+              <h3>Interiors</h3>
+              <p>Concept and 3D</p>
+            </div>
+            <div class="ab-z ab-im">
+              <picture><source media="(max-width: 760px)" srcset="/images/about/construction-m.webp" /><img src="/images/about/construction.webp" width="560" height="618" alt="Arched hotel façade being finished on site" loading="lazy" /></picture>
+              <h3>Construction</h3>
+              <p>1:1 on-site execution</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="ab-s ab-founder">
+          <svg class="ab-hug" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M61.8 0C61.8 14 2.6 2 2.6 50C2.6 98 61.8 86 61.8 100Z" /></svg>
+          <blockquote class="ab-said">
+            <p class="ab-quote">&ldquo;The real architecture is defined through the structural form, it&rsquo;s time to look beyond the plans and elevation and should be focused more towards user centric experience.&rdquo;</p>
+            <footer>Ar. Gagan Virdi <span>&mdash; Founder</span></footer>
+          </blockquote>
+          <div class="ab-arch ab-tower ab-z ab-im"><picture><source media="(max-width: 1000px)" srcset="/images/about/tower-m.webp" /><img src="/images/about/tower.webp" width="836" height="1520" alt="Hotel tower with planted, gently waving terraces in evening light" loading="lazy" /></picture></div>
+        </section>
+
+        <section class="ab-s ab-nums" aria-label="The studio in numbers">
+          <div class="ab-num">
+            <div class="ab-z"><div class="ab-big">38+</div><div class="ab-cap">Projects</div></div>
+            <div class="ab-z"><div class="ab-big">40+</div><div class="ab-cap">Years team experience</div></div>
+            <div class="ab-z"><div class="ab-big">1,506,830+</div><div class="ab-cap">Sq.ft area covered</div></div>
+          </div>
+        </section>
+
+        <section class="ab-s ab-awards" aria-label="Awards">
+          <div class="ab-arch ab-spa ab-z ab-im"><picture><source media="(max-width: 1000px)" srcset="/images/about/spa-m.webp" /><img src="/images/about/spa.webp" width="900" height="782" alt="Vaulted spa pool under a ribbed skylight" loading="lazy" /></picture></div>
+          <ul class="ab-list">
+            <li class="ab-z"><span class="ab-bead" aria-hidden="true"></span><div class="ab-year">2023</div><p>Future Award &mdash; Construction + Design</p></li>
+            <li class="ab-z"><span class="ab-bead" aria-hidden="true"></span><div class="ab-year">2023</div><p>Best Residential Design (&lt; 250 sq m)</p></li>
+            <li class="ab-z"><span class="ab-bead" aria-hidden="true"></span><div class="ab-year">2021</div><p>Best Housing Construction Award</p></li>
+            <li class="ab-z"><span class="ab-bead" aria-hidden="true"></span><div class="ab-year">2019</div><p>Best Housing Design Award</p></li>
+          </ul>
+        </section>
+
+        <section class="ab-s ab-end">
+          <h2>Your hotel is<br />where <em>it goes next</em></h2>
+          <svg class="ab-arrow ab-z" data-end width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M1 1l11 11L1 23" /></svg>
+          <div class="ab-cta ab-z" data-end><a class="ab-btn" href="/contact">Continue the line</a></div>
+        </section>
+      </div>
     </main>
 
     <footer class="db-foot db-foot-a" aria-label="Site footer">
@@ -198,5 +222,6 @@
 
     <script type="module" src="/src/main.js"></script>
     <script type="module" src="/src/footer.js"></script>
+    <script type="module" src="/src/about.js"></script>
   </body>
 </html>
