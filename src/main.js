@@ -658,19 +658,46 @@ document.querySelectorAll('.db-pkg-tab').forEach((tab) => {
   });
 });
 
-// 5. Plot Enquiry Form Handler
+// 5. Plot Enquiry Form Handler — saves on the server and emails the team (api/enquiry.php)
 const enquiryForm = document.getElementById('enquiry-form');
 const formStatus = document.getElementById('form-status');
-enquiryForm?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const fd = new FormData(enquiryForm);
-  const name = String(fd.get('name') || '').trim();
-  const plot = String(fd.get('plot') || '').trim();
-  if (formStatus) {
-    formStatus.textContent = `Thank you, ${name}. Your consultation request for ${plot} is ready — connect directly via support@diametricbuilds.com or +91-9266822566.`;
-  }
-  enquiryForm.reset();
-});
+if (enquiryForm) {
+  const started = enquiryForm.querySelector('input[name="started"]');
+  if (started) started.value = String(Date.now());
+  enquiryForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = enquiryForm.querySelector('button[type="submit"]');
+    const fd = new FormData(enquiryForm);
+    fd.set('page', window.location.pathname);
+    const name = String(fd.get('name') || '').trim();
+    const setStatus = (msg, state) => {
+      if (!formStatus) return;
+      formStatus.textContent = msg;
+      formStatus.dataset.state = state;
+    };
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.dataset.label || btn.innerHTML; btn.textContent = 'Sending…'; }
+    setStatus('', 'sending');
+    try {
+      const res = await fetch('/api/enquiry.php', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        setStatus(`Thank you, ${name}. We have your request and will call you shortly.`, 'ok');
+        enquiryForm.reset();
+        if (started) started.value = String(Date.now());
+      } else if (data.error === 'phone') {
+        setStatus('Please check the phone number and try again.', 'error');
+      } else if (data.error === 'rate') {
+        setStatus('We have already received your requests. Our team will call you shortly.', 'ok');
+      } else {
+        throw new Error(data.error || String(res.status));
+      }
+    } catch (err) {
+      setStatus('Sorry, that did not go through. Please call +91 92668 22566 or email support@diametricbuilds.com.', 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = btn.dataset.label; }
+    }
+  });
+}
 
 // 6. Preloader-to-Hero Entrance (700ms opacity fade while first hero render is already visible underneath)
 function runHeroEntrance() {

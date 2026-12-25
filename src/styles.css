@@ -3551,3 +3551,8 @@ body {
   .db-proj-split-title { font-size: clamp(30px, 9vw, 40px); }
   .db-proj-split-desc { font-size: 13px; }
 }
+
+/* Consultation form: spam trap and status */
+.db-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.db-form-status[data-state='error'] { color: #e8a08a; }
+#enquiry-form button[disabled] { opacity: 0.6; cursor: progress; }
