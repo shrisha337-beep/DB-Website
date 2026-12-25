@@ -967,3 +967,35 @@ copyEmailBtn?.addEventListener('click', async () => {
   window.addEventListener('resize', apply, { passive: true });
   apply();
 })();
+
+
+// tab-title-nudge: a quiet line in the tab while the visitor is away.
+(function tabTitleNudge() {
+  const original = document.title;
+  const away = 'Your hotel is still on the drawing board';
+  let t = null;
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(t);
+    if (document.hidden) t = setTimeout(() => { document.title = away; }, 1500);
+    else document.title = original;
+  });
+})();
+
+// FAQ page: give Google the questions and answers as structured data (kept in step with the page).
+(function faqSchema() {
+  const items = Array.from(document.querySelectorAll('.db-faq-item'));
+  if (!items.length) return;
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((it) => ({
+      '@type': 'Question',
+      name: it.querySelector('.db-faq-q')?.textContent.trim() || '',
+      acceptedAnswer: { '@type': 'Answer', text: it.querySelector('.db-faq-a')?.textContent.replace(/\s+/g, ' ').trim() || '' },
+    })).filter((q) => q.name && q.acceptedAnswer.text),
+  };
+  const el = document.createElement('script');
+  el.type = 'application/ld+json';
+  el.textContent = JSON.stringify(data);
+  document.head.appendChild(el);
+})();

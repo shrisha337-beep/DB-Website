@@ -1,0 +1,14 @@
+{
+  "name": "Diametric Builds",
+  "short_name": "Diametric",
+  "description": "Hotels and residences, from the first line to the opening day.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2E2721",
+  "theme_color": "#2E2721",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -16,6 +16,12 @@ RewriteRule ^our-gallery/?$ /gallery [NC,L,R=301]
 RewriteRule ^(home|services|blog|single-page-blog|hello)/?$ / [NC,L,R=301]
 RewriteRule ^(feed|comments/feed|category/.*|author/.*|tag/.*)/?$ / [NC,L,R=301]
 
+# clean-url-redirect: /about.html -> /about, /index.html -> /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^.?\s]+)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
 # Clean URLs: /about serves about.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
