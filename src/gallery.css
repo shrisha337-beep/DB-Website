@@ -1,0 +1,144 @@
+/* Gallery — hotels first, sketch to photo. Golden ratio: 61.8 / 38.2, spacing 8·13·21·34·55·89. */
+html[data-theme='dark'] {
+  --gl-bg: #2e2721; --gl-bg2: #3a3129; --gl-ink: #f3ece2; --gl-mute: #c7baa8;
+  --gl-acc: #c49a62; --gl-acc2: #e3c79c; --gl-grid: rgba(196, 154, 98, 0.1);
+  --gl-band: rgba(255, 214, 160, 0.1); --gl-num: rgba(227, 199, 156, 0.1);
+}
+html[data-theme='light'] {
+  --gl-bg: #f4eee5; --gl-bg2: #e9dfd1; --gl-ink: #2a231d; --gl-mute: #5a4e42;
+  --gl-acc: #87642f; --gl-acc2: #87642f; --gl-grid: rgba(135, 100, 47, 0.1);
+  --gl-band: rgba(90, 60, 25, 0.07); --gl-num: rgba(135, 100, 47, 0.1);
+}
+body.db-gallery-page { background: var(--gl-bg); color: var(--gl-ink); transition: background-color 0.5s ease, color 0.5s ease; }
+.db-gallery-page main { font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); }
+
+.gl-pad { padding-left: 89px; padding-right: 89px; box-sizing: border-box; }
+.gl-cap { font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gl-acc); }
+.gl-cap-light { color: #e3c79c; }
+.gl-btn { min-height: 44px; padding: 0 18px; border: 1px solid var(--gl-acc); background: transparent; color: var(--gl-ink); cursor: pointer; font: 600 11px var(--font-sans, 'Plus Jakarta Sans', sans-serif); letter-spacing: 0.2em; text-transform: uppercase; }
+.gl-btn:hover { background: var(--gl-acc); color: var(--gl-bg); }
+.gl-btn-fill { background: var(--gl-acc); color: #2a231d; text-decoration: none; display: inline-flex; align-items: center; }
+
+/* Intro */
+.gl-intro { padding-top: 168px; padding-bottom: 55px; background-image: linear-gradient(var(--gl-grid) 1px, transparent 1px), linear-gradient(90deg, var(--gl-grid) 1px, transparent 1px); background-size: 89px 89px; }
+.gl-intro-top { display: flex; justify-content: space-between; align-items: center; gap: 21px; flex-wrap: wrap; }
+.gl-h1 { margin: 34px 0 0; max-width: 900px; font-family: var(--font-serif, 'Cormorant Garamond', serif); font-weight: 300; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.95; color: var(--gl-ink); }
+.gl-h1 em, .gl-h2 em { color: var(--gl-acc2); }
+.gl-lede { margin: 21px 0 0; max-width: 560px; font-size: 15px; line-height: 1.7; color: var(--gl-mute); }
+
+/* Chapter nav */
+.gl-nav { position: sticky; top: 69px; z-index: 30; display: flex; gap: 34px; overflow-x: auto; scrollbar-width: none; background: var(--gl-bg); border-bottom: 1px solid var(--gl-grid); transition: background-color 0.5s ease; }
+.gl-nav::-webkit-scrollbar { display: none; }
+.gl-nav a { padding: 18px 0; white-space: nowrap; color: var(--gl-mute); text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.gl-nav a b { color: var(--gl-acc); font-weight: 600; margin-right: 8px; }
+.gl-nav a:hover, .gl-nav a:focus-visible { color: var(--gl-ink); }
+.gl-ch { scroll-margin-top: 124px; }
+
+/* Chapters */
+.gl-ch { position: relative; overflow: hidden; padding-top: 89px; padding-bottom: 89px; background: var(--gl-bg); transition: background-color 0.5s ease; }
+.gl-ch.is-alt { background: var(--gl-bg2); }
+.gl-bands { position: absolute; inset: -30%; background: repeating-linear-gradient(115deg, transparent 0 89px, var(--gl-band) 89px 144px); filter: blur(14px); pointer-events: none; }
+.gl-num { position: absolute; right: 55px; top: -34px; font-family: var(--font-serif, 'Cormorant Garamond', serif); font-weight: 300; font-size: 260px; line-height: 1; color: var(--gl-num); pointer-events: none; }
+.gl-ch.is-alt .gl-num { right: auto; left: 55px; }
+.gl-head { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 34px; flex-wrap: wrap; margin-bottom: 55px; }
+.gl-h2 { margin: 13px 0 0; font-family: var(--font-serif, 'Cormorant Garamond', serif); font-weight: 300; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; color: var(--gl-ink); }
+.gl-line { margin: 0; max-width: 380px; font-size: 14px; line-height: 1.7; color: var(--gl-mute); }
+.gl-lay { position: relative; display: grid; grid-template-columns: 61.8fr 38.2fr; gap: 34px; align-items: start; }
+.gl-ch.is-alt .gl-lay { grid-template-columns: 38.2fr 61.8fr; }
+.gl-ch.is-alt .gl-hero-col { order: 2; }
+.gl-side { display: grid; grid-template-columns: 1fr 1fr; gap: 21px; }
+.gl-more { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 21px; margin-top: 34px; }
+
+/* Tiles: drawing underneath, photo wipes in on top */
+.gl-tile { position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; cursor: pointer; background: #ede5d9; box-shadow: 0 0 0 1px var(--gl-acc); }
+.gl-hero { aspect-ratio: 4 / 5; }
+.gl-sm { aspect-ratio: 3 / 4; }
+.gl-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); display: block; }
+.gl-ph { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.25, 1); }
+.gl-tile.is-on .gl-ph, .gl-tile:hover .gl-ph { clip-path: inset(0 0 0 0); }
+.gl-edge { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: #e3c79c; box-shadow: 0 0 21px 3px rgba(227, 199, 156, 0.75); opacity: 0; transition: left 1.6s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.4s; }
+.gl-tile.is-on .gl-edge, .gl-tile:hover .gl-edge { left: 100%; opacity: 1; }
+.gl-tile.is-on .gl-edge { opacity: 0; transition: left 1.6s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.4s 1.4s; }
+.gl-tile:focus-visible { outline: 2px solid var(--gl-acc2); outline-offset: 4px; }
+.gl-hero.is-on { cursor: zoom-in; }
+.gl-tag { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 13px 10px; text-align: left; background: linear-gradient(to top, rgba(26, 22, 18, 0.82), rgba(26, 22, 18, 0)); color: #f3ece2; opacity: 0; transition: opacity 0.6s 0.9s; }
+.gl-tile.is-on .gl-tag { opacity: 1; }
+.gl-tag-place { display: block; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #e3c79c; }
+.gl-tag-name { font-family: var(--font-serif, 'Cormorant Garamond', serif); font-size: 18px; }
+.gl-plaque { margin-top: 21px; display: inline-flex; align-items: baseline; gap: 13px; padding: 10px 16px; background: linear-gradient(135deg, #d8b57f, #a9824b); color: #2a231d; }
+.gl-plaque-name { font-family: var(--font-serif, 'Cormorant Garamond', serif); font-size: 22px; }
+.gl-plaque-place { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+
+/* Film bands */
+.gl-band { display: grid; grid-template-columns: 38.2fr 61.8fr; gap: 55px; align-items: center; padding-top: 89px; padding-bottom: 89px; background: #1a1612; color: #f3ece2; }
+.gl-band-media video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 78vh; object-fit: cover; box-shadow: 0 0 0 1px #c49a62, 0 34px 89px rgba(0, 0, 0, 0.6); background: #000; }
+.gl-band-title { margin: 21px 0 0; font-family: var(--font-serif, 'Cormorant Garamond', serif); font-weight: 300; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; }
+.gl-band-title em { color: #e3c79c; }
+.gl-band-text p { margin: 21px 0 0; max-width: 440px; font-size: 15px; line-height: 1.7; color: #c7baa8; }
+.gl-band[aria-label^='Vansikha'] .gl-band-media video { aspect-ratio: 16 / 9; max-height: none; }
+.gl-band[aria-label^='Vansikha'] { grid-template-columns: 61.8fr 38.2fr; }
+
+/* Closing call */
+.gl-close { padding-top: 89px; padding-bottom: 89px; text-align: center; background: var(--gl-bg); }
+.gl-close h2 { margin: 21px auto 34px; max-width: 760px; font-family: var(--font-serif, 'Cormorant Garamond', serif); font-weight: 300; font-size: clamp(34px, 4vw, 56px); line-height: 1.05; color: var(--gl-ink); }
+
+/* Lightbox */
+.gl-lb { position: fixed; inset: 0; z-index: 200; background: rgba(20, 16, 12, 0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 21px; padding: 34px; box-sizing: border-box; }
+.gl-lb[hidden] { display: none; }
+.gl-lb img { max-width: 100%; max-height: 78vh; object-fit: contain; }
+.gl-lb-bar { display: flex; align-items: center; gap: 21px; flex-wrap: wrap; justify-content: center; color: #f3ece2; }
+.gl-lb-name { font-family: var(--font-serif, 'Cormorant Garamond', serif); font-size: 28px; }
+.gl-lb-place, .gl-lb-count { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #e3c79c; }
+.gl-lb .gl-btn { color: #f3ece2; border-color: #c49a62; }
+
+/* Theme toggle in the top bar (same as the homepage) */
+.db-theme-toggle { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px; background: rgba(20, 16, 12, 0.25); color: #fff; font: 600 10px var(--font-sans, 'Plus Jakarta Sans', sans-serif); letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; }
+.db-theme-toggle svg { width: 15px; height: 15px; }
+.db-theme-toggle .ic-moon { display: none; }
+html[data-theme='light'] .db-theme-toggle .ic-sun { display: none; }
+html[data-theme='light'] .db-theme-toggle .ic-moon { display: block; }
+.db-topbar.is-light-surface .db-logo-mark { filter: brightness(0) opacity(0.85); }
+.db-topbar.is-light-surface .db-theme-toggle { color: #171615; border-color: rgba(23, 22, 21, 0.3); background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-ph, .gl-edge, .gl-tag { transition: none !important; }
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .gl-pad { padding-left: 34px; padding-right: 34px; }
+  .gl-intro { padding-top: 144px; }
+  .gl-lay, .gl-ch.is-alt .gl-lay { grid-template-columns: 1fr; }
+  .gl-ch.is-alt .gl-hero-col { order: 0; }
+  .gl-hero { aspect-ratio: 1 / 1; }
+  .gl-side { grid-template-columns: repeat(3, 1fr); gap: 13px; }
+  .gl-more { gap: 13px; }
+  .gl-num { font-size: 180px; }
+  .gl-band, .gl-band[aria-label^='Vansikha'] { grid-template-columns: 1fr 1fr; gap: 34px; }
+  .gl-band[aria-label^='Vansikha'] { grid-template-columns: 1fr; }
+  .gl-band-media video { max-height: 70vh; }
+}
+
+/* Phone */
+@media (max-width: 560px) {
+  .gl-pad { padding-left: 21px; padding-right: 21px; }
+  .gl-intro { padding-top: 120px; padding-bottom: 34px; background-size: 55px 55px; }
+  .gl-ch { padding-top: 55px; padding-bottom: 55px; }
+  .gl-num { font-size: 120px; right: 13px; top: -13px; }
+  .gl-ch.is-alt .gl-num { left: auto; right: 13px; }
+  .gl-head { margin-bottom: 34px; gap: 21px; }
+  .gl-hero { aspect-ratio: 4 / 5; }
+  .gl-tile img { object-position: var(--pos-m); }
+  .gl-side { display: flex; overflow-x: auto; gap: 13px; scroll-snap-type: x mandatory; margin-right: -21px; padding-right: 21px; scrollbar-width: none; }
+  .gl-side::-webkit-scrollbar { display: none; }
+  .gl-side > .gl-cell { flex: 0 0 44%; scroll-snap-align: start; }
+  .gl-more { grid-template-columns: 1fr 1fr; }
+  .gl-band { grid-template-columns: 1fr; gap: 34px; padding-top: 55px; padding-bottom: 55px; }
+  .gl-band-media video { width: 72%; margin: 0 auto; max-height: none; }
+  .gl-band[aria-label^='Vansikha'] .gl-band-media video { width: 100%; }
+  .gl-plaque { gap: 8px; flex-wrap: wrap; }
+  .gl-nav { gap: 21px; }
+  .gl-lb { padding: 13px; }
+  .db-theme-toggle span { display: none; }
+  .db-theme-toggle { width: 40px; padding: 0; justify-content: center; }
+}
