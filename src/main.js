@@ -149,7 +149,47 @@ startAutoCycle();
 // 3. Authentic Project Portfolio Grid, Filter Bar & Split-Screen Viewer
 const PROJECTS = [
   {
+    id: 'vansikha-hotel',
+    place: 'Raj Nagar Extension',
+    type: 'Hotel & commercial',
+    title: 'Vansikha Hotel',
+    meta: 'Raj Nagar Extension, Uttar Pradesh · Commercial Space',
+    cat: 'commercial',
+    loc: 'ghaziabad',
+    scope: 'exterior',
+    desc: 'Contemporary hospitality facade and vertical commercial elevation engineered in Raj Nagar Extension. Aerial site footage tracks the structure and facade works now under construction.',
+    video: {
+      src: '/videos/projects/hotel-site-progress.mp4',
+      poster: '/images/projects/hotel-site-poster.jpg',
+    },
+    images: [
+      '/images/projects/vansikha-1.jpg',
+      '/images/projects/vansikha-3.jpg',
+      '/images/projects/hotel-site-1.jpg',
+      '/images/projects/hotel-site-2.jpg',
+      '/images/projects/hotel-site-3.jpg',
+      '/images/projects/hotel-site-4.jpg',
+    ],
+  },
+  {
+    id: 'gurudwara',
+    place: 'Delhi NCR',
+    type: 'Spiritual space',
+    title: 'Gurudwara',
+    meta: 'Spiritual Space · Architecture & Execution',
+    cat: 'commercial',
+    loc: 'delhi-ncr',
+    scope: 'exterior',
+    desc: 'Sacred architectural sanctuary balancing serene volumetric proportions, ceremonial gathering halls, and warm daylight.',
+    images: [
+      '/images/projects/gurudwara-1.jpg',
+      '/images/projects/gurudwara-2.png',
+    ],
+  },
+  {
     id: 'royal-homes',
+    place: 'Greater Noida',
+    type: 'Row housing',
     title: 'Royal Homes',
     meta: 'Greater Noida, Uttar Pradesh · Row Housing',
     cat: 'villas',
@@ -167,6 +207,8 @@ const PROJECTS = [
   },
   {
     id: 'ashiyana-villas',
+    place: 'Greater Noida',
+    type: 'Row housing & commercial',
     title: 'Ashiyana Villas',
     meta: 'Greater Noida, Uttar Pradesh · Row Housing & Commercial',
     cat: 'villas',
@@ -183,6 +225,8 @@ const PROJECTS = [
   },
   {
     id: 'vaibhav-tomar-residence',
+    place: 'Delhi NCR',
+    type: 'Interior architecture',
     title: 'Mr. Vaibhav Tomar Residence',
     meta: 'Delhi NCR · Residential Interior Architecture',
     cat: 'residences',
@@ -198,43 +242,9 @@ const PROJECTS = [
     ],
   },
   {
-    id: 'vansikha-hotel',
-    title: 'Vansikha Hotel',
-    meta: 'Raj Nagar Extension, Uttar Pradesh · Commercial Space',
-    cat: 'commercial',
-    loc: 'ghaziabad',
-    scope: 'exterior',
-    desc: 'Contemporary hospitality facade and vertical commercial elevation engineered in Raj Nagar Extension. Aerial site footage tracks the structure and facade works now under construction.',
-    video: {
-      src: '/videos/projects/hotel-site-progress.mp4',
-      poster: '/images/projects/hotel-site-poster.jpg',
-    },
-    images: [
-      '/images/projects/vansikha-1.jpg',
-      '/images/projects/vansikha-2.jpg',
-      '/images/projects/vansikha-3.jpg',
-      '/images/projects/hotel-site-1.jpg',
-      '/images/projects/hotel-site-2.jpg',
-      '/images/projects/hotel-site-3.jpg',
-      '/images/projects/hotel-site-4.jpg',
-    ],
-  },
-  {
-    id: 'gurudwara',
-    title: 'Gurudwara',
-    meta: 'Spiritual Space · Architecture & Execution',
-    cat: 'commercial',
-    loc: 'delhi-ncr',
-    scope: 'exterior',
-    desc: 'Sacred architectural sanctuary balancing serene volumetric proportions, ceremonial gathering halls, and warm daylight.',
-    images: [
-      '/images/projects/gurudwara-1.jpg',
-      '/images/projects/gurudwara-2.png',
-      '/images/projects/gurudwara-3.jpg',
-    ],
-  },
-  {
     id: 'a-08',
+    place: 'Delhi NCR',
+    type: 'Custom residence',
     title: 'A - 08',
     meta: 'Residential · Custom Residence',
     cat: 'residences',
@@ -248,6 +258,8 @@ const PROJECTS = [
   },
   {
     id: 'dagar-residence',
+    place: 'Delhi NCR',
+    type: 'Multi-unit residential',
     title: 'Dagar Residence',
     meta: 'Apartments · Multi-Unit Residential',
     cat: 'residences',
@@ -261,6 +273,8 @@ const PROJECTS = [
   },
   {
     id: 'dr-taiyab-residence',
+    place: 'Greater Noida',
+    type: 'Custom residence',
     title: 'Dr. Taiyab Residence',
     meta: 'Greater Noida, Uttar Pradesh · Custom Residence',
     cat: 'residences',
@@ -271,6 +285,8 @@ const PROJECTS = [
   },
   {
     id: 'tyagi-residence',
+    place: 'Ghaziabad',
+    type: 'Residence',
     title: 'Tyagi Residence',
     meta: 'Ghaziabad, Uttar Pradesh · Residential',
     cat: 'residences',
@@ -281,6 +297,8 @@ const PROJECTS = [
   },
   {
     id: 'machod-villas',
+    place: 'Delhi NCR',
+    type: 'Villas',
     title: 'Machod Villas',
     meta: 'Residential Villas · Architecture',
     cat: 'villas',
@@ -291,6 +309,8 @@ const PROJECTS = [
   },
   {
     id: 'b-47',
+    place: 'Delhi NCR',
+    type: 'Custom residence',
     title: 'B - 47',
     meta: 'Residential · Custom Residence',
     cat: 'residences',
@@ -301,7 +321,8 @@ const PROJECTS = [
   },
 ];
 
-const projGrid = document.getElementById('proj-grid');
+const projRegister = document.getElementById('proj-register');
+const projGrid = document.getElementById('proj-grid') || projRegister;
 const projVisibleCount = document.getElementById('proj-visible-count');
 const projCatTabs = Array.from(document.querySelectorAll('.db-proj-cat-tab'));
 const projLocFilter = document.getElementById('proj-loc-filter');
@@ -433,59 +454,55 @@ function closeSplitProject() {
   }
 }
 
+const webImg = (src, small) => src.replace('/images/projects/', '/images/projects/web/').replace(/\.(png|jpg)$/, small ? '-s.jpg' : '.jpg');
+let previewIdx = 0;
+
+function showPreview(idx) {
+  const proj = PROJECTS[idx];
+  const img = document.getElementById('proj-prev-img');
+  if (!proj || !img) return;
+  previewIdx = idx;
+  img.classList.remove('is-in');
+  img.src = webImg(proj.images[0]);
+  img.srcset = `${webImg(proj.images[0], true)} 800w, ${webImg(proj.images[0])} 1600w`;
+  img.alt = `${proj.title}, ${proj.place}`;
+  requestAnimationFrame(() => img.classList.add('is-in'));
+  document.getElementById('proj-prev-title').textContent = proj.title;
+  document.getElementById('proj-prev-no').textContent = String(idx + 1).padStart(2, '0');
+  document.getElementById('proj-prev-desc').textContent = proj.desc;
+  const n = proj.images.length;
+  document.getElementById('proj-prev-open').textContent = `Open project \u00b7 ${proj.video ? 'site film + ' : ''}${n} ${n === 1 ? 'photo' : 'photos'}`;
+  projGrid.querySelectorAll('.pr-row').forEach((r) => r.classList.toggle('is-on', Number(r.dataset.projIdx) === idx));
+}
+
 function renderProjectsGrid() {
   if (!projGrid) return;
-  const locVal = projLocFilter?.value || 'all';
-  const scopeVal = projScopeFilter?.value || 'all';
-
-  const filtered = PROJECTS.map((proj, idx) => ({ proj, idx })).filter(({ proj }) => {
-    if (activeCat !== 'all' && proj.cat !== activeCat) return false;
-    if (locVal !== 'all' && proj.loc !== locVal) return false;
-    if (scopeVal !== 'all' && proj.scope !== scopeVal) return false;
-    return true;
-  });
-
-  if (projVisibleCount) projVisibleCount.textContent = String(filtered.length);
-
-  if (filtered.length === 0) {
-    projGrid.innerHTML = `<p class="db-proj-empty">No projects match the selected filters. Reset filters to view all ${PROJECTS.length} works.</p>`;
-    return;
-  }
-
+  const filtered = PROJECTS.map((proj, idx) => ({ proj, idx })).filter(({ proj }) => activeCat === 'all' || proj.cat === activeCat);
+  if (projVisibleCount) projVisibleCount.textContent = String(filtered.length).padStart(2, '0');
   projGrid.innerHTML = filtered
-    .map(
-      ({ proj, idx }) => `
-        <article class="db-proj-card" tabindex="0" role="button" data-proj-idx="${idx}" aria-label="Explore ${proj.title}">
-          ${
-            proj.video
-              ? `<video class="db-proj-card-video" src="${proj.video.src}" poster="${proj.video.poster}" muted loop playsinline preload="metadata" ${prefersReducedMotion ? '' : 'autoplay'} aria-label="${proj.title} site film"></video>`
-              : `<img src="${proj.images[0]}" alt="${proj.title}" loading="${idx < 4 ? 'eager' : 'lazy'}" />`
-          }
-          <div class="db-proj-card-scrim" aria-hidden="true"></div>
-          <div class="db-proj-card-overlay">
-            <h2 class="db-proj-card-title">${proj.title}</h2>
-            <p class="db-proj-card-meta">${proj.meta}</p>
-            <div class="db-proj-card-hover-reveal">
-              <span class="db-proj-card-btn">Explore Project</span>
-              <span class="db-proj-card-count">${mediaCountLabel(proj)}</span>
-            </div>
-          </div>
-        </article>
-      `,
-    )
+    .map(({ proj, idx }) => `
+      <button type="button" class="pr-row" data-proj-idx="${idx}" aria-label="${proj.title}, ${proj.place}. Open project">
+        <span class="pr-no">${String(idx + 1).padStart(2, '0')}</span>
+        <span class="pr-name">${proj.title}</span>
+        <span class="pr-loc">${proj.place}</span>
+        <span class="pr-type">${proj.type}</span>
+        <img class="pr-thumb" src="${webImg(proj.images[0], true)}" alt="" loading="lazy" decoding="async" />
+      </button>`)
     .join('');
-
-  projGrid.querySelectorAll('.db-proj-card').forEach((card) => {
-    const idx = Number(card.getAttribute('data-proj-idx'));
-    card.addEventListener('click', () => openSplitProject(idx, card));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openSplitProject(idx, card);
-      }
-    });
+  const fine = window.matchMedia('(hover: hover) and (min-width: 900px)');
+  projGrid.querySelectorAll('.pr-row').forEach((row) => {
+    const idx = Number(row.dataset.projIdx);
+    row.addEventListener('mouseenter', () => { if (fine.matches) showPreview(idx); });
+    row.addEventListener('focus', () => { if (fine.matches) showPreview(idx); });
+    row.addEventListener('click', () => openSplitProject(idx, row));
   });
+  if (filtered.length) showPreview(filtered.some((f) => f.idx === previewIdx) ? previewIdx : filtered[0].idx);
 }
+
+document.getElementById('proj-prev-open')?.addEventListener('click', (e) => openSplitProject(previewIdx, e.currentTarget));
+document.querySelectorAll('[data-open-proj]').forEach((btn) => {
+  btn.addEventListener('click', () => openSplitProject(Number(btn.dataset.openProj), btn));
+});
 
 if (projGrid) {
   projCatTabs.forEach((tab) => {
@@ -861,3 +878,65 @@ copyEmailBtn?.addEventListener('click', async () => {
     window.location.href = `mailto:${email}`;
   }
 });
+
+// Header tucks away after the first section and returns when the pointer
+// reaches the top of the window (on touch screens: when scrolling back up).
+(function autoHideHeader() {
+  if (!topbar) return;
+  // Pages with a hero tuck the bar once the hero has gone; the rest after 60% of a screen.
+  const firstSection = heroStage || document.querySelector('.db-proj-hero, .pr-hero, .gl-intro');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let pointerNearTop = false;
+  let hideTimer = null;
+  let lastY = window.scrollY;
+  let scrollShown = false;
+
+  const pastFirstSection = () => {
+    const barH = topbar.offsetHeight;
+    if (firstSection) {
+      const r = firstSection.getBoundingClientRect();
+      return r.bottom < barH;
+    }
+    return window.scrollY > window.innerHeight * 0.6;
+  };
+
+  function apply() {
+    const keepOpen =
+      !pastFirstSection() ||
+      (finePointer.matches && pointerNearTop) ||
+      (finePointer.matches && topbar.matches(':hover')) ||
+      topbar.contains(document.activeElement) ||
+      (navDrawer && !navDrawer.hidden) ||
+      (!finePointer.matches && scrollShown);
+    topbar.classList.toggle('is-tucked', !keepOpen);
+    document.body.classList.toggle('db-bar-tucked', !keepOpen);
+  }
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) > 8) {
+      scrollShown = y < lastY; // scrolling up shows it on touch screens
+      lastY = y;
+    }
+    apply();
+  }, { passive: true });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!finePointer.matches) return; // taps on touch screens also fire mousemove
+    const near = e.clientY < Math.max(96, topbar.offsetHeight + 24);
+    if (near) {
+      clearTimeout(hideTimer);
+      if (!pointerNearTop) { pointerNearTop = true; apply(); }
+    } else if (pointerNearTop && !(finePointer.matches && topbar.matches(':hover'))) {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => { pointerNearTop = false; apply(); }, 500);
+    }
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => { pointerNearTop = false; apply(); });
+  topbar.addEventListener('focusin', apply);
+  topbar.addEventListener('focusout', () => setTimeout(apply, 0));
+  menuToggle?.addEventListener('click', () => setTimeout(apply, 0));
+  drawerClose?.addEventListener('click', () => setTimeout(apply, 0));
+  window.addEventListener('resize', apply, { passive: true });
+  apply();
+})();

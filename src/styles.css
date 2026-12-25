@@ -102,7 +102,15 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 22px 44px;
-  transition: background-color 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+  transition: background-color 0.35s ease, padding 0.35s ease, border-color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Header tucked away after the first section; returns near the top of the window */
+.db-topbar.is-tucked {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-topbar { transition: background-color 0.35s ease, border-color 0.35s ease; }
 }
 
 .db-topbar.is-scrolled {

@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
-    <title>Selected Projects | Diametric Builds</title>
+    <title>Projects — Hotels &amp; Residences | Diametric Builds</title>
+    <meta name="description" content="Hotels, residences and villas by Diametric Builds, from the first drawing to the finished building. Vansikha Hotel is now under construction in Raj Nagar Extension." />
+    <script>(function(){try{var t=localStorage.getItem('db-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,9 +15,10 @@
     />
     <link rel="stylesheet" href="/src/styles.css" />
     <link rel="stylesheet" href="/src/footer.css" />
+    <link rel="stylesheet" href="/src/projects.css" />
   </head>
   <body class="db-projects-page">
-    <header id="topbar" class="db-topbar is-scrolled">
+    <header id="topbar" class="db-topbar">
       <a href="/" class="db-brand">
         <img src="/images/diametric-logo.png" alt="" class="db-logo-mark" />
         <span>DIAMETRIC BUILDS</span>
@@ -29,6 +32,11 @@
           <a href="/packages.html">PACKAGES</a>
           <a href="/contact.html">CONTACT</a>
         </nav>
+        <button id="theme-toggle" type="button" class="db-theme-toggle" aria-label="Switch to the light theme">
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+          <span>Light</span>
+        </button>
         <button id="menu-toggle" type="button" class="db-menu-toggle" aria-label="Open Studio Navigation" aria-expanded="false">
           <span></span>
           <span></span>
@@ -50,53 +58,77 @@
       </nav>
     </div>
 
-    <main id="projects">
-      <!-- 1. Atmospheric Projects Hero + Frosted Glass Filter Bar (matches reference video) -->
-      <section class="db-proj-hero">
-        <div class="db-proj-hero-bg" aria-hidden="true">
-          <img src="/images/projects/royal-homes-1.jpg" alt="" />
+    <main id="projects" class="pr-page">
+      <section class="pr-hero pr-pad" aria-labelledby="pr-title">
+        <div class="pr-hero-text">
+          <div class="pr-cap">Now on site &middot; Raj Nagar Extension</div>
+          <h1 id="pr-title" class="pr-h1">Drawn here.<br /><em>Rising there.</em></h1>
+          <p class="pr-body">Vansikha Hotel &mdash; a contemporary hospitality fa&ccedil;ade and vertical commercial elevation, designed in our studio and now under construction. Drag across the picture to see the design become the building.</p>
+          <dl class="pr-facts">
+            <dt>Typology</dt><dd>Hotel &amp; commercial</dd>
+            <dt>Location</dt><dd>Raj Nagar Extension, Ghaziabad</dd>
+            <dt>Scope</dt><dd>Architecture &amp; execution</dd>
+            <dt>Status</dt><dd class="pr-acc">Under construction</dd>
+          </dl>
+          <div class="pr-actions">
+            <button type="button" class="pr-btn" data-open-proj="0">View the project</button>
+            <a href="/contact.html" class="pr-btn pr-btn-fill">Plan your hotel</a>
+          </div>
         </div>
-        <div class="db-proj-hero-scrim" aria-hidden="true"></div>
-
-        <div class="db-proj-hero-inner">
-          <div class="db-section-kicker db-kicker-champagne"><span class="db-kicker-gold">01</span> / SELECTED ARCHITECTURAL WORKS</div>
-          <h1 class="db-proj-hero-title">We Design Beyond<br />Ordinary Spaces</h1>
-
-          <div class="db-proj-cat-tabs" role="tablist" aria-label="Project Typology">
-            <button type="button" class="db-proj-cat-tab is-active" data-cat="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="db-proj-cat-tab" data-cat="residences" role="tab" aria-selected="false">Residences</button>
-            <button type="button" class="db-proj-cat-tab" data-cat="villas" role="tab" aria-selected="false">Villas &amp; Row Housing</button>
-            <button type="button" class="db-proj-cat-tab" data-cat="commercial" role="tab" aria-selected="false">Commercial &amp; Spiritual</button>
-          </div>
-
-          <div class="db-proj-filter-bar db-glass-panel">
-            <div class="db-proj-filter-field">
-              <label for="proj-loc-filter">Location</label>
-              <select id="proj-loc-filter">
-                <option value="all">All Locations</option>
-                <option value="greater-noida">Greater Noida</option>
-                <option value="delhi-ncr">Delhi NCR</option>
-                <option value="ghaziabad">Ghaziabad / Raj Nagar</option>
-              </select>
-            </div>
-            <div class="db-proj-filter-field">
-              <label for="proj-scope-filter">Scope</label>
-              <select id="proj-scope-filter">
-                <option value="all">Architecture &amp; Turnkey</option>
-                <option value="exterior">Exterior &amp; Elevation</option>
-                <option value="interior">Interior Architecture</option>
-              </select>
-            </div>
-            <div class="db-proj-filter-count">
-              <span id="proj-visible-count">11</span> Projects
-            </div>
-          </div>
+        <div class="pr-compare" id="pr-compare" style="--cut: 55%">
+          <img class="pr-cmp-site" src="/images/projects/web/hotel-site-poster.jpg" srcset="/images/projects/web/hotel-site-poster-s.jpg 800w, /images/projects/web/hotel-site-poster.jpg 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="Vansikha Hotel under construction, aerial view of the arched fa&ccedil;ade" />
+          <div class="pr-cmp-design"><img src="/images/projects/web/vansikha-1.jpg" srcset="/images/projects/web/vansikha-1-s.jpg 800w, /images/projects/web/vansikha-1.jpg 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="Design render of the Vansikha Hotel with curved glass bands" /></div>
+          <div class="pr-cmp-line" aria-hidden="true"><span>&harr;</span></div>
+          <span class="pr-cmp-tag pr-cmp-l">Design</span>
+          <span class="pr-cmp-tag pr-cmp-r">On site</span>
+          <input type="range" min="0" max="100" value="55" aria-label="Move between the design and the building on site" />
         </div>
       </section>
 
-      <!-- 2. Two-Column Full-Width Architectural Grid (Hover Reveal + Explore CTA) -->
-      <section class="db-proj-grid-section" aria-label="Projects Portfolio Grid">
-        <div id="proj-grid" class="db-proj-grid"></div>
+      <section class="pr-log pr-pad" aria-labelledby="pr-log-title">
+        <div class="pr-head">
+          <h2 id="pr-log-title" class="pr-h2">Site log</h2>
+          <p class="pr-line">Arches, fa&ccedil;ade and structure &mdash; straight from our site at Raj Nagar Extension.</p>
+        </div>
+        <div class="pr-log-grid">
+          <button type="button" data-open-proj="0"><img src="/images/projects/web/hotel-site-1-s.jpg" alt="Aerial view of the hotel fa&ccedil;ade under scaffolding" loading="lazy" /></button>
+          <button type="button" data-open-proj="0"><img src="/images/projects/web/hotel-site-2-s.jpg" alt="Close view of the arched windows on the fa&ccedil;ade" loading="lazy" /></button>
+          <button type="button" data-open-proj="0"><img src="/images/projects/web/hotel-site-3-s.jpg" alt="The hotel rising beside an open site" loading="lazy" /></button>
+          <button type="button" data-open-proj="0"><img src="/images/projects/web/hotel-site-4-s.jpg" alt="Aerial view of the foundation and column grid" loading="lazy" /></button>
+        </div>
+      </section>
+
+      <section class="pr-reg pr-pad" aria-labelledby="pr-reg-title">
+        <div class="pr-head">
+          <div>
+            <div class="pr-cap">The register &middot; <span id="proj-visible-count">11</span> projects</div>
+            <h2 id="pr-reg-title" class="pr-h2">Every project, <em>on one sheet</em></h2>
+          </div>
+          <div class="pr-filters" role="tablist" aria-label="Project type">
+            <button type="button" class="db-proj-cat-tab is-active" data-cat="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="db-proj-cat-tab" data-cat="commercial" role="tab" aria-selected="false">Hotels &amp; commercial</button>
+            <button type="button" class="db-proj-cat-tab" data-cat="residences" role="tab" aria-selected="false">Residences</button>
+            <button type="button" class="db-proj-cat-tab" data-cat="villas" role="tab" aria-selected="false">Villas &amp; row housing</button>
+          </div>
+        </div>
+        <div class="pr-reg-lay">
+          <div>
+            <div class="pr-row pr-row-head" aria-hidden="true"><span class="pr-no">No.</span><span class="pr-name">Project</span><span class="pr-loc">Location</span><span class="pr-type">Typology</span></div>
+            <div id="proj-register" class="pr-rows"></div>
+          </div>
+          <aside class="pr-prev" aria-live="polite">
+            <div class="pr-prev-frame"><img id="proj-prev-img" src="" alt="" sizes="38vw" /></div>
+            <div class="pr-prev-head"><h3 id="proj-prev-title" class="pr-h3"></h3><span id="proj-prev-no" class="pr-cap"></span></div>
+            <p id="proj-prev-desc" class="pr-line"></p>
+            <button type="button" id="proj-prev-open" class="pr-btn">Open project</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="pr-close pr-pad" aria-label="Start a project">
+        <div class="pr-cap">Have a hotel on the drawing board?</div>
+        <h2 class="pr-h2">From the first line <em>to the opening day</em></h2>
+        <a href="/contact.html" class="pr-btn pr-btn-fill">Start a conversation</a>
       </section>
 
       <!-- 3. Split-Screen Project Viewer (Large Stage Left + Vertical Photo & Project Rail Right) -->
@@ -198,5 +230,6 @@
 
     <script type="module" src="/src/main.js"></script>
     <script type="module" src="/src/footer.js"></script>
+    <script type="module" src="/src/projects.js"></script>
   </body>
 </html>
