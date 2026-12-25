@@ -88,7 +88,7 @@ function plaque(key) {
 
 const BANDS = {
   site: `<section class="gl-band gl-pad" aria-label="Vansikha Hotel on site">
-    <div class="gl-band-media"><video src="/videos/projects/hotel-site-progress.mp4" poster="/images/projects/hotel-site-poster.jpg" muted loop playsinline preload="none" aria-label="Site film of the Vansikha Hotel under construction"></video></div>
+    <div class="gl-band-media"><video src="/videos/projects/hotel-site-progress.mp4" poster="/images/projects/hotel-site-poster.webp" muted loop playsinline preload="none" aria-label="Site film of the Vansikha Hotel under construction"></video></div>
     <div class="gl-band-text"><div class="gl-cap gl-cap-light">On site · Raj Nagar Extension</div>
       <h2 class="gl-band-title">Vansikha Hotel, <em>rising</em></h2>
       <p>The drawings leave the studio and become concrete, steel and stone. Our hotel under construction, filmed on site.</p></div>

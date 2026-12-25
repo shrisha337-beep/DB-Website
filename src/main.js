@@ -64,25 +64,25 @@ const HERO_BACKGROUNDS = [
     id: 'pavilion',
     num: '01',
     label: 'Aquaflow Villa — Curved Pavilion by the Water',
-    src: '/images/hero-pavilion.png',
+    src: '/images/hero-pavilion.webp',
   },
   {
     id: 'porte',
     num: '02',
     label: 'Radial Fluidity — Twilight Curved Luxury Residence',
-    src: '/images/hero-twilight-residence.jpg',
+    src: '/images/hero-twilight-residence.webp',
   },
   {
     id: 'interiors',
     num: '03',
     label: 'The Minimalist — Double-Height Living Room',
-    src: '/images/hero-living-room.jpg',
+    src: '/images/hero-living-room.webp',
   },
   {
     id: 'towers',
     num: '04',
     label: 'Vansikha Sky Towers — Golden-Hour Twin Towers',
-    src: '/images/hero-twin-towers.jpg',
+    src: '/images/hero-twin-towers.webp',
   },
 ];
 
@@ -160,15 +160,15 @@ const PROJECTS = [
     desc: 'Contemporary hospitality facade and vertical commercial elevation engineered in Raj Nagar Extension. Aerial site footage tracks the structure and facade works now under construction.',
     video: {
       src: '/videos/projects/hotel-site-progress.mp4',
-      poster: '/images/projects/hotel-site-poster.jpg',
+      poster: '/images/projects/hotel-site-poster.webp',
     },
     images: [
       '/images/projects/vansikha-1.jpg',
-      '/images/projects/vansikha-3.jpg',
+      '/images/projects/vansikha-3.webp',
       '/images/projects/hotel-site-1.jpg',
       '/images/projects/hotel-site-2.jpg',
       '/images/projects/hotel-site-3.jpg',
-      '/images/projects/hotel-site-4.jpg',
+      '/images/projects/hotel-site-4.webp',
     ],
   },
   {
@@ -182,8 +182,8 @@ const PROJECTS = [
     scope: 'exterior',
     desc: 'Sacred architectural sanctuary balancing serene volumetric proportions, ceremonial gathering halls, and warm daylight.',
     images: [
-      '/images/projects/gurudwara-1.jpg',
-      '/images/projects/gurudwara-2.png',
+      '/images/projects/gurudwara-1.webp',
+      '/images/projects/gurudwara-2.webp',
     ],
   },
   {
@@ -197,12 +197,12 @@ const PROJECTS = [
     scope: 'exterior',
     desc: 'Multi-residence row housing development in Greater Noida combining rhythmic elevation geometry, private terraces, and turnkey structural execution.',
     images: [
-      '/images/projects/royal-homes-1.jpg',
-      '/images/projects/royal-homes-2.png',
-      '/images/projects/royal-homes-3.png',
-      '/images/projects/royal-homes-4.png',
-      '/images/projects/royal-homes-5.png',
-      '/images/projects/royal-homes-6.png',
+      '/images/projects/royal-homes-1.webp',
+      '/images/projects/royal-homes-2.webp',
+      '/images/projects/royal-homes-3.webp',
+      '/images/projects/royal-homes-4.webp',
+      '/images/projects/royal-homes-5.webp',
+      '/images/projects/royal-homes-6.webp',
     ],
   },
   {
@@ -217,10 +217,10 @@ const PROJECTS = [
     desc: 'Row housing and commercial frontage in Greater Noida articulated through clean cantilevered balconies, recessed glazing, and warm stone cladding.',
     images: [
       '/images/projects/ashiyana-1.jpg',
-      '/images/projects/ashiyana-2.jpg',
+      '/images/projects/ashiyana-2.webp',
       '/images/projects/ashiyana-3.jpg',
-      '/images/projects/ashiyana-4.jpg',
-      '/images/projects/ashiyana-5.png',
+      '/images/projects/ashiyana-4.webp',
+      '/images/projects/ashiyana-5.webp',
     ],
   },
   {
@@ -252,8 +252,8 @@ const PROJECTS = [
     scope: 'exterior',
     desc: 'Private contemporary residence featuring sculpted horizontal slab projections and integrated architectural lighting.',
     images: [
-      '/images/projects/a08-1.png',
-      '/images/projects/a08-2.png',
+      '/images/projects/a08-1.webp',
+      '/images/projects/a08-2.webp',
     ],
   },
   {
@@ -268,7 +268,7 @@ const PROJECTS = [
     desc: 'Multi-level apartment block organized around clean balcony rhythms and durable exterior finishes.',
     images: [
       '/images/projects/dagar-1.jpg',
-      '/images/projects/dagar-2.jpg',
+      '/images/projects/dagar-2.webp',
     ],
   },
   {
@@ -281,7 +281,7 @@ const PROJECTS = [
     loc: 'greater-noida',
     scope: 'exterior',
     desc: 'Custom private residence in Greater Noida designed with bold rectilinear massing and warm timber-toned accents.',
-    images: ['/images/projects/taiyab-1.png'],
+    images: ['/images/projects/taiyab-1.webp'],
   },
   {
     id: 'tyagi-residence',
@@ -293,7 +293,7 @@ const PROJECTS = [
     loc: 'ghaziabad',
     scope: 'exterior',
     desc: 'Private residence in Ghaziabad crafted with layered facade screens, recessed glazing, and balanced street presence.',
-    images: ['/images/projects/tyagi-1.jpg'],
+    images: ['/images/projects/tyagi-1.webp'],
   },
   {
     id: 'machod-villas',
@@ -305,7 +305,7 @@ const PROJECTS = [
     loc: 'delhi-ncr',
     scope: 'exterior',
     desc: 'Villa development articulated with clean geometric volumes and private outdoor living terraces.',
-    images: ['/images/projects/machod-1.png'],
+    images: ['/images/projects/machod-1.webp'],
   },
   {
     id: 'b-47',
@@ -317,7 +317,7 @@ const PROJECTS = [
     loc: 'delhi-ncr',
     scope: 'exterior',
     desc: 'Modern private residence integrating louvered facade screening with sheltered terrace overhangs.',
-    images: ['/images/projects/b47-1.jpg'],
+    images: ['/images/projects/b47-1.webp'],
   },
 ];
 
@@ -454,7 +454,7 @@ function closeSplitProject() {
   }
 }
 
-const webImg = (src, small) => src.replace('/images/projects/', '/images/projects/web/').replace(/\.(png|jpg)$/, small ? '-s.jpg' : '.jpg');
+const webImg = (src, small) => src.replace('/images/projects/', '/images/projects/web/').replace(/\.(png|jpg|webp)$/, small ? '-s.jpg' : '.jpg');
 let previewIdx = 0;
 
 function showPreview(idx) {
@@ -539,23 +539,23 @@ if (projGrid) {
 
 // 3b. Continuous Flowing Studio Gallery (Shared Image Library, Separate Presentation)
 const GALLERY_ITEMS = [
-  { src: '/images/projects/royal-homes-1.jpg', cat: 'architecture', layout: 'is-wide', caption: 'Royal Homes · Greater Noida' },
+  { src: '/images/projects/royal-homes-1.webp', cat: 'architecture', layout: 'is-wide', caption: 'Royal Homes · Greater Noida' },
   { src: '/images/projects/vaibhav-tomar-2.jpg', cat: 'interiors', layout: 'is-tall', caption: 'Double-Height Living Room' },
-  { src: '/images/projects/ashiyana-2.jpg', cat: 'details', layout: 'is-half', caption: 'Cantilever & Cladding Detail' },
-  { src: '/images/projects/gurudwara-1.jpg', cat: 'architecture', layout: 'is-half', caption: 'Spiritual Space · Sanctuary' },
-  { src: '/images/projects/a08-1.png', cat: 'architecture', layout: 'is-full', caption: 'A - 08 · Horizontal Slab Study' },
-  { src: '/images/gallery/interior-01.jpg', cat: 'interiors', layout: 'is-tall', caption: '' },
+  { src: '/images/projects/ashiyana-2.webp', cat: 'details', layout: 'is-half', caption: 'Cantilever & Cladding Detail' },
+  { src: '/images/projects/gurudwara-1.webp', cat: 'architecture', layout: 'is-half', caption: 'Spiritual Space · Sanctuary' },
+  { src: '/images/projects/a08-1.webp', cat: 'architecture', layout: 'is-full', caption: 'A - 08 · Horizontal Slab Study' },
+  { src: '/images/gallery/interior-01.webp', cat: 'interiors', layout: 'is-tall', caption: '' },
   { src: '/images/projects/vansikha-1.jpg', cat: 'architecture', layout: 'is-wide', caption: 'Vansikha Hotel · Raj Nagar Ext.' },
-  { video: '/videos/projects/hotel-site-progress.mp4', poster: '/images/projects/hotel-site-poster.jpg', cat: 'architecture', layout: 'is-full', caption: 'Vansikha Hotel · Site Film' },
-  { src: '/images/gallery/interior-04.jpg', cat: 'interiors', layout: 'is-half', caption: '' },
-  { src: '/images/projects/royal-homes-4.png', cat: 'details', layout: 'is-half', caption: 'Facade Rhythm · Row Housing' },
+  { video: '/videos/projects/hotel-site-progress.mp4', poster: '/images/projects/hotel-site-poster.webp', cat: 'architecture', layout: 'is-full', caption: 'Vansikha Hotel · Site Film' },
+  { src: '/images/gallery/interior-04.webp', cat: 'interiors', layout: 'is-half', caption: '' },
+  { src: '/images/projects/royal-homes-4.webp', cat: 'details', layout: 'is-half', caption: 'Facade Rhythm · Row Housing' },
   { src: '/images/projects/vaibhav-tomar-3.jpg', cat: 'interiors', layout: 'is-wide', caption: 'Island Kitchen Articulation' },
-  { src: '/images/gallery/interior-07.jpg', cat: 'details', layout: 'is-tall', caption: '' },
-  { src: '/images/projects/taiyab-1.png', cat: 'architecture', layout: 'is-full', caption: 'Dr. Taiyab Residence · Greater Noida' },
-  { src: '/images/gallery/interior-10.jpg', cat: 'interiors', layout: 'is-half', caption: '' },
-  { src: '/images/projects/tyagi-1.jpg', cat: 'details', layout: 'is-half', caption: 'Tyagi Residence · Screen Detail' },
-  { src: '/images/gallery/interior-14.jpg', cat: 'interiors', layout: 'is-wide', caption: '' },
-  { src: '/images/gallery/interior-18.jpg', cat: 'details', layout: 'is-tall', caption: '' },
+  { src: '/images/gallery/interior-07.webp', cat: 'details', layout: 'is-tall', caption: '' },
+  { src: '/images/projects/taiyab-1.webp', cat: 'architecture', layout: 'is-full', caption: 'Dr. Taiyab Residence · Greater Noida' },
+  { src: '/images/gallery/interior-10.webp', cat: 'interiors', layout: 'is-half', caption: '' },
+  { src: '/images/projects/tyagi-1.webp', cat: 'details', layout: 'is-half', caption: 'Tyagi Residence · Screen Detail' },
+  { src: '/images/gallery/interior-14.webp', cat: 'interiors', layout: 'is-wide', caption: '' },
+  { src: '/images/gallery/interior-18.webp', cat: 'details', layout: 'is-tall', caption: '' },
 ];
 
 const galleryFlow = document.getElementById('gallery-flow');
