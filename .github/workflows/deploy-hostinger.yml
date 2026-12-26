@@ -56,14 +56,29 @@ jobs:
 
       - name: Upload to public_html
         if: steps.ftp.outputs.ready == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ steps.site.outputs.host }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ./domains/diametricbuilds.com/public_html/
-          # Only files this workflow uploaded are ever removed, so
-          # developerprojects/, .private/ and anything else already on the server stay put.
-          dangerous-clean-slate: false
+        env:
+          FTP_HOST: ${{ steps.site.outputs.host }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        # Nothing on the server is ever deleted, so developerprojects/, .private/ and the rest stay put.
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
+          export LFTP_PASSWORD="$FTP_PASSWORD"
+          SETUP="set cmd:fail-exit yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set ssl:verify-certificate no; set net:timeout 30; set net:max-retries 6; set net:reconnect-interval-base 5; set mirror:set-permissions no; cd domains/diametricbuilds.com/public_html"
+          run() { lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_HOST" -e "$SETUP; $1; bye"; }
+          # Every file must arrive whole; anything cut short is sent again
+          check() {
+            for try in 1 2 3 4 5; do
+              run "mirror -R --ignore-time --dry-run $1 dist ." > left.txt
+              if ! grep -q . left.txt; then echo "Files arrived complete"; return 0; fi
+              echo "Sending again:"; cat left.txt | sed "s#ftp://[^@]*@#ftp://#g" | head -20
+              run "mirror -R --ignore-time $1 dist ."
+            done
+            echo "Some files are incomplete"; return 1
+          }
+          run "mirror -R --ignore-time --parallel=3 --verbose dist/images images; mirror -R --ignore-time --parallel=3 --verbose dist/videos videos"
+          run "mirror -R --transfer-all --verbose -x ^images/ -x ^videos/ -x [.]html\$ dist ."
+          check "-x [.]html\$"
+          # Pages go last, so visitors never see a page before its pictures
+          run "mput -O . dist/*.html"
+          check ""
