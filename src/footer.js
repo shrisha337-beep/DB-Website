@@ -21,6 +21,8 @@ document.querySelectorAll('[data-foot-reveal]').forEach((btn) => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!foot) return;
   const above = foot.previousElementSibling;
+  // never fog the page that holds the consultation form: visitors must be able to read and fill it
+  const hasForm = !!above?.querySelector('#enquiry-form');
   let ticking = false;
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -41,7 +43,8 @@ document.querySelectorAll('[data-foot-reveal]').forEach((btn) => {
     else if (p < 0.06) foot.classList.remove('is-in');
     if (above) {
       // fog only once the footer covers a good part of the screen, so short pages (e.g. the contact form) stay sharp
-      const f = ease(clamp(((vh - top) / vh - 0.3) / 0.55));
+      // and only as far as the visitor has actually scrolled, so nothing opens blurred
+      const f = hasForm ? 0 : ease(clamp(((vh - top) / vh - 0.3) / 0.55)) * clamp(window.scrollY / (vh * 0.4));
       const maxBlur = window.innerWidth < 760 ? 9 : 14;
       if (f > 0.001) {
         above.style.filter = `blur(${(f * maxBlur).toFixed(2)}px) saturate(${(1 - f * 0.35).toFixed(3)}) brightness(${(1 - f * 0.4).toFixed(3)})`;
@@ -70,5 +73,8 @@ document.querySelectorAll('[data-foot-reveal]').forEach((btn) => {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   reduce.addEventListener?.('change', onScroll);
+  // pictures and galleries change the page height after it opens, so measure again
+  window.addEventListener('load', onScroll);
+  if ('ResizeObserver' in window) new ResizeObserver(onScroll).observe(document.body);
   update();
 })();

@@ -203,6 +203,10 @@ body {
   padding: 0;
 }
 
+/* thumb-sized tap area around the small menu icon (nothing visible changes) */
+.db-menu-toggle { position: relative; }
+.db-menu-toggle::before { content: ""; position: absolute; inset: -10px -8px; }
+
 .db-menu-toggle span {
   display: block;
   width: 100%;
@@ -3554,5 +3558,5 @@ body {
 
 /* Consultation form: spam trap and status */
 .db-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
-.db-form-status[data-state='error'] { color: #e8a08a; }
+.db-form-status[data-state='error'] { color: #a5341c; }
 #enquiry-form button[disabled] { opacity: 0.6; cursor: progress; }
