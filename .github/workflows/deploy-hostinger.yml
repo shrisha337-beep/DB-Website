@@ -39,16 +39,31 @@ jobs:
         run: |
           if [ -n "$FTP_SERVER" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "FTP secrets not set yet - skipping upload"; fi
 
+      # Safety check: only upload if the live site folder is really there (it must already hold index.html).
+      - name: Find the live site folder
+        if: steps.ftp.outputs.ready == 'true'
+        id: site
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          HOST=$(echo "$FTP_SERVER" | sed -E "s#^ftps?://##; s#/.*##" | tr -d "[:space:]")
+          curl -sS --ssl-reqd -k --connect-timeout 30 --max-time 90 --user "$FTP_USERNAME:$FTP_PASSWORD" -l "ftp://$HOST/domains/diametricbuilds.com/public_html/" > listing.txt
+          if ! tr -d "\r" < listing.txt | grep -qx "index.html"; then echo "Live site folder not found - nothing uploaded"; exit 1; fi
+          echo "Live site folder found"
+          echo "host=$HOST" >> "$GITHUB_OUTPUT"
+
       - name: Upload to public_html
         if: steps.ftp.outputs.ready == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ steps.site.outputs.host }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          server-dir: ./public_html/
+          server-dir: ./domains/diametricbuilds.com/public_html/
           # Only files this workflow uploaded are ever removed, so
           # developerprojects/, .private/ and anything else already on the server stay put.
           dangerous-clean-slate: false
