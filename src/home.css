@@ -203,3 +203,12 @@ html[data-theme='light'] .db-theme-toggle .ic-moon { display: block; }
 
 /* the Why section carries its own padding inside the text column */
 .hp-sec.hp-why { padding: 0; }
+
+/* Dark theme: photo numbers and "Scroll to explore" in warm white so they read on the dark photos */
+html:not([data-theme='light']) #media-switcher .db-tick-btn { color: rgba(247, 241, 232, 0.72); }
+html:not([data-theme='light']) #media-switcher .db-tick-btn:hover,
+html:not([data-theme='light']) #media-switcher .db-tick-btn.is-active { color: #F7F1E8; }
+html:not([data-theme='light']) #media-switcher .db-tick-line { background: rgba(247, 241, 232, 0.45); }
+html:not([data-theme='light']) #media-switcher .is-active .db-tick-line { background: #F7F1E8; }
+html:not([data-theme='light']) #scroll-cue,
+html:not([data-theme='light']) #scroll-cue * { color: #F7F1E8; }
