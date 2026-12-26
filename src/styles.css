@@ -3560,3 +3560,24 @@ body {
 .db-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 .db-form-status[data-state='error'] { color: #a5341c; }
 #enquiry-form button[disabled] { opacity: 0.6; cursor: progress; }
+
+/* Consultation form: all six details, laid out as a two-column sheet */
+.db-enquiry-full { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; padding: 26px; max-width: none; }
+.db-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.db-field > span { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: #171615; }
+.db-field > span i { font-style: normal; font-weight: 400; color: rgba(23, 22, 21, 0.62); margin-left: 4px; }
+.db-field-wide, .db-enquiry-full .db-form-status { grid-column: 1 / -1; }
+.db-enquiry-full .db-field input, .db-enquiry-full .db-field textarea {
+  flex: none; width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 11px 14px;
+  background: #ffffff; border: 1px solid rgba(23, 22, 21, 0.18); border-radius: 0; color: #171615;
+  font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-appearance: none; appearance: none;
+}
+.db-enquiry-full .db-field textarea { min-height: 112px; resize: vertical; }
+.db-enquiry-full .db-field textarea::placeholder { color: rgba(23, 22, 21, 0.5); }
+.db-enquiry-full .db-field :is(input, textarea):focus-visible { outline: 2px solid #8c6a3f; outline-offset: 1px; }
+.db-enquiry-full button[type='submit'] { grid-column: 1 / -1; justify-self: start; min-height: 46px; padding: 11px 26px; }
+@media (max-width: 560px) {
+  .db-enquiry-full { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .db-enquiry-full .db-field input, .db-enquiry-full .db-field textarea { font-size: 16px; } /* stops iPhones zooming in */
+  .db-enquiry-full button[type='submit'] { justify-self: stretch; }
+}

@@ -83,10 +83,19 @@
               <p class="db-contact-sub"><a href="tel:+919266822566" style="color:inherit;text-decoration:none">+91 92668 22566</a> &middot; TS-1801, Floor 17, Galaxy Blue Sapphire, Greater Noida West, UP</p>
             </div>
 
-            <form id="enquiry-form" class="db-enquiry-bar db-enquiry-static">
-              <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required />
-              <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number" required />
-              <input type="text" name="plot" placeholder="Plot Location (e.g. Greater Noida)" aria-label="Plot Location" required />
+            <form id="enquiry-form" class="db-enquiry-bar db-enquiry-static db-enquiry-full">
+              <label class="db-field"><span>Your name</span>
+                <input type="text" name="name" autocomplete="name" maxlength="120" required /></label>
+              <label class="db-field"><span>Contact number</span>
+                <input type="tel" name="phone" autocomplete="tel" maxlength="20" required /></label>
+              <label class="db-field db-field-wide"><span>Site location</span>
+                <input type="text" name="plot" placeholder="e.g. Greater Noida" maxlength="200" required /></label>
+              <label class="db-field"><span>Project size (in guz) <i>optional</i></span>
+                <input type="text" name="size" placeholder="e.g. 250" maxlength="60" /></label>
+              <label class="db-field"><span>Start by <i>optional</i></span>
+                <input type="date" name="start_by" /></label>
+              <label class="db-field db-field-wide"><span>Any specific requirements <i>optional</i></span>
+                <textarea name="message" rows="4" maxlength="3000" placeholder="Hotel or home, number of floors, budget, anything we should know"></textarea></label>
               <input type="text" name="website" class="db-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <input type="hidden" name="started" value="" />
               <button type="submit">Request Consultation &rarr;</button>

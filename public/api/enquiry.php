@@ -1,13 +1,18 @@
 <?php
 // Diametric Builds — consultation form endpoint.
 // Saves every enquiry on the server first, then emails the team.
-// Later the FMS connection is added in send_to_fms() below.
+// Also adds it to the "Enquiry to hot leads" sheet through its Google Form (send_to_sheet() below).
 
 // ---- Settings -------------------------------------------------------------
-// Same recipients the old WordPress form used.
-$RECIPIENTS = ['support@diametricstudio.com', 'aakashmamgain6@gmail.com'];
+// Where new enquiries are emailed.
+$RECIPIENTS = ['support@diametricbuilds.com'];
 $FROM       = 'Diametric Builds Website <noreply@diametricbuilds.com>';
 $SUBJECT    = 'New consultation request — diametricbuilds.com';
+
+// Google Form behind the "Enquiry to hot leads" sheet. If a question is deleted or replaced
+// in that form, its number below has to be updated too.
+$SHEET_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScMb1RsMNZySHAWQG-a7_j5RXHvDReG6Tu--u86ikWJPtKPMg/formResponse';
+$SHEET_NOTE = 'Website enquiry, not called yet.';
 
 date_default_timezone_set('Asia/Kolkata');
 header('Content-Type: application/json; charset=utf-8');
@@ -32,8 +37,7 @@ function field($k, $max) {
 
 // Spam traps: a hidden field people never fill, and a too-fast submit.
 if (field('website', 200) !== '') reply(200, ['ok' => true]);
-$started = (int)($_POST['started'] ?? 0);
-if ($started > 0 && (time() * 1000 - $started) < 2500) reply(200, ['ok' => true]);
+if (isset($_POST['elapsed']) && (int)$_POST['elapsed'] < 1500) reply(200, ['ok' => true]);
 
 $lead = [
   'received' => date('Y-m-d H:i:s'),
@@ -44,7 +48,11 @@ $lead = [
   'message'  => field('message', 3000),
   'page'     => field('page', 200),
   'ip'       => $_SERVER['REMOTE_ADDR'] ?? '',
+  'size'     => field('size', 60),
+  'start_by' => field('start_by', 10),
 ];
+// Keep the start date only when it is a real one.
+if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $lead['start_by'], $d) || !checkdate((int)$d[2], (int)$d[3], (int)$d[1])) $lead['start_by'] = '';
 
 if ($lead['name'] === '' || $lead['phone'] === '') reply(422, ['ok' => false, 'error' => 'missing']);
 if (!preg_match('/^[0-9 +().-]{7,20}$/', $lead['phone'])) reply(422, ['ok' => false, 'error' => 'phone']);
@@ -66,6 +74,14 @@ $hits[$lead['ip']][] = $now;
 
 $csv = $dir . '/enquiries.csv';
 $new = !file_exists($csv);
+// Older file without the size and start-by columns: complete its heading row, keep every enquiry.
+if (!$new && ($old = @file_get_contents($csv)) !== false) {
+  $oldHead = "received,name,phone,email,plot,message,page,ip\n";
+  if (strncmp($old, $oldHead, strlen($oldHead)) === 0) {
+    @copy($csv, $dir . '/enquiries-before-new-columns.csv');
+    @file_put_contents($csv, rtrim($oldHead) . ",size,start_by\n" . substr($old, strlen($oldHead)), LOCK_EX);
+  }
+}
 $fh = @fopen($csv, 'a');
 $saved = false;
 if ($fh && flock($fh, LOCK_EX)) {
@@ -76,16 +92,51 @@ if ($fh && flock($fh, LOCK_EX)) {
   $saved = true;
 }
 
-// ---- 2. Email the team ----------------------------------------------------
+// ---- 2. Add to the hot leads sheet ---------------------------------------
+function send_to_sheet($lead, $form, $note) {
+  if (!function_exists('curl_init')) return 'curl missing';
+  $safe = fn($v) => preg_match('/^[=@+\-]/', $v) ? "'" . $v : $v;   // never let a cell act as a formula
+  $data = [
+    'entry.467764843'  => $safe($lead['name']),                        // Client Name
+    'entry.649588272'  => $safe($lead['plot'] ?: 'Not given'),         // Site Location
+    'entry.2033445833' => $safe($lead['size']),                        // Project size (in guz)
+    'entry.458428091'  => preg_replace('/\D+/', '', $lead['phone']),   // Contact number, digits only like the rest of the sheet
+    'entry.1247881458' => trim($note . ' ' . $lead['message']),        // Any specific requirements
+  ];
+  if ($lead['start_by'] !== '') {                                      // Start By
+    [$y, $m, $d] = explode('-', $lead['start_by']);
+    $data += ['entry.1715818565_year' => $y, 'entry.1715818565_month' => (int)$m, 'entry.1715818565_day' => (int)$d];
+  }
+  $ch = curl_init($form);
+  curl_setopt_array($ch, [
+    CURLOPT_POST => true, CURLOPT_POSTFIELDS => http_build_query($data), CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 10,
+  ]);
+  $body = (string)curl_exec($ch);
+  $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  $host = (string)parse_url((string)curl_getinfo($ch, CURLINFO_EFFECTIVE_URL), PHP_URL_HOST);
+  $err = curl_error($ch);
+  if ($code !== 200) return "http $code $err";
+  if ($host === 'accounts.google.com') return 'the Google Form now asks for a sign-in';
+  if (strpos($body, 'name="fbzx"') !== false) return 'the Google Form did not accept it';   // form shown again = not recorded
+  return '';
+}
+$sheetError = send_to_sheet($lead, $SHEET_FORM, $SHEET_NOTE);
+if ($sheetError !== '') @file_put_contents($dir . '/sheet-errors.log', $lead['received'] . ' ' . $sheetError . "\n", FILE_APPEND | LOCK_EX);
+
+// ---- 3. Email the team ----------------------------------------------------
 $lines = [
   'A new consultation request came in from the website.', '',
   'Name:      ' . $lead['name'],
   'Phone:     ' . $lead['phone'],
   'Email:     ' . ($lead['email'] ?: '—'),
   'Location:  ' . ($lead['plot'] ?: '—'),
+  'Size (guz): ' . ($lead['size'] ?: '—'),
+  'Start by:  ' . ($lead['start_by'] ? date('d/m/Y', strtotime($lead['start_by'])) : '—'),
   'Message:   ' . ($lead['message'] ?: '—'),
   'Page:      ' . ($lead['page'] ?: '—'),
-  'Received:  ' . $lead['received'] . ' (IST)',
+  'Received:  ' . $lead['received'] . ' (IST)', '',
+  $sheetError === '' ? 'Added to the "Enquiry to hot leads" sheet.' : 'NOT added to the "Enquiry to hot leads" sheet, please add it by hand. Reason: ' . $sheetError,
 ];
 $headers = [
   'From: ' . $FROM,
@@ -94,10 +145,6 @@ $headers = [
 ];
 if ($lead['email'] !== '') $headers[] = 'Reply-To: ' . $lead['email'];
 $mailed = @mail(implode(',', $RECIPIENTS), '=?UTF-8?B?' . base64_encode($SUBJECT) . '?=', implode("\r\n", $lines), implode("\r\n", $headers), '-fnoreply@diametricbuilds.com');
-
-// ---- 3. FMS (added once the system is confirmed) -------------------------
-function send_to_fms($lead) { return null; }
-send_to_fms($lead);
 
 if (!$saved && !$mailed) reply(500, ['ok' => false, 'error' => 'store']);
 reply(200, ['ok' => true]);

@@ -664,11 +664,15 @@ const formStatus = document.getElementById('form-status');
 if (enquiryForm) {
   const started = enquiryForm.querySelector('input[name="started"]');
   if (started) started.value = String(Date.now());
+  const startBy = enquiryForm.querySelector('input[name="start_by"]');
+  if (startBy) { const t = new Date(); startBy.min = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
   enquiryForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = enquiryForm.querySelector('button[type="submit"]');
     const fd = new FormData(enquiryForm);
     fd.set('page', window.location.pathname);
+    // seconds on the page, measured on the visitor's own clock so a wrong clock never loses an enquiry
+    fd.set('elapsed', String(Math.max(0, Date.now() - Number(started?.value || 0))));
     const name = String(fd.get('name') || '').trim();
     const setStatus = (msg, state) => {
       if (!formStatus) return;
